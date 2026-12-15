@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://drive.google.com https://lh3.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Portal Layanan Karyawan</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root { --bg:#f1f5f9; --card:#ffffff; --primary:#0f172a; --accent:#2563eb; --ok:#16a34a; --warn:#d97706; --err:#dc2626; --text:#1e293b; --muted:#64748b; }
+* { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+body { margin:0; background:var(--bg); color:var(--text); padding-bottom:76px; }
+header { background:var(--primary); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
+header h1 { margin:0; font-size:16px; font-weight:700; }
+.badge { font-size:11px; padding:3px 8px; border-radius:99px; background:#1e293b; color:#e2e8f0; }
+.container { max-width:540px; margin:14px auto; padding:0 12px; }
+.card { background:var(--card); border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+h2 { margin:0 0 12px; font-size:16px; }
+label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
+input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; }
+textarea { min-height:80px; resize:vertical; }
+button { width:100%; padding:11px 14px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:var(--accent); color:#fff; margin-top:12px; }
+button.sec { background:#e2e8f0; color:var(--text); }
+button.ok { background:var(--ok); }
+button.err { background:var(--err); }
+button:disabled { opacity:0.6; cursor:not-allowed; }
+.row { display:flex; gap:8px; }
+.row > * { flex:1; }
+.hidden { display:none !important; }
+.tabs { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #cbd5e1; display:flex; overflow-x:auto; z-index:25; }
+.tab-btn { flex:1; min-width:68px; padding:9px 4px; font-size:11px; background:none; color:var(--muted); margin:0; border-radius:0; border-top:3px solid transparent; }
+.tab-btn.active { color:var(--accent); border-top-color:var(--accent); font-weight:700; }
+.toast { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; z-index:99; box-shadow:0 4px 12px rgba(0,0,0,0.2); max-width:90%; text-align:center; }
+.banner { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:12px; }
+.item { border-bottom:1px solid #e2e8f0; padding:10px 0; font-size:13px; }
+.item:last-child { border-bottom:none; }
+.pill { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; background:#e2e8f0; }
+.pill.ok { background:#dcfce7; color:#166534; }
+.pill.err { background:#fee2e2; color:#991b1b; }
+.pill.warn { background:#fef3c7; color:#92400e; }
+.modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:100; }
+.modal-box { background:#fff; border-radius:12px; padding:16px; width:100%; max-width:420px; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Portal Karyawan</h1>
+    <div id="hdrUser" style="font-size:11px;color:#94a3b8;">Belum masuk</div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <span id="netBadge" class="badge">Online</span>
+    <span class="badge" id="verBadge">v1.0.1</span>
+  </div>
+</header>
+
+<div id="toast" class="toast hidden"></div>
+
+<div class="container">
+  <div id="outdatedBanner" class="banner hidden">
+    Versi aplikasi Anda sudah usang.
+    <button onclick="applySwUpdate()" style="margin-top:6px;">Perbarui Sekarang</button>
+  </div>
+  <div id="updateBanner" class="banner hidden" style="background:#dbeafe;border-color:#3b82f6;color:#1e3a8a;">
+    Pembaruan aplikasi tersedia.
+    <button onclick="applySwUpdate()" style="margin-top:6px;">Muat Ulang &amp; Perbarui</button>
+  </div>
+  <div id="queueBanner" class="banner hidden"></div>
+
+  <!-- AUTH VIEW -->
+  <div id="authView">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <button id="btnTabLogin" onclick="switchAuth('login')">Masuk</button>
+        <button id="btnTabDaftar" class="sec" onclick="switchAuth('daftar')">Daftar Pertama Kali</button>
+      </div>
+      <div id="formLogin">
+        <h2>Masuk Portal</h2>
+        <label>Email Karyawan</label>
+        <input type="email" id="logEmail" placeholder="email.anda@gmail.com">
+        <label>Kata Sandi</label>
+        <input type="password" id="logSandi" placeholder="Masukkan kata sandi">
+        <button id="btnLogin" onclick="doLogin()">Masuk dengan Sandi</button>
+        <button id="btnBioLogin" class="sec hidden" onclick="doBiometricLogin()">Masuk Cepat dengan Sidik Jari</button>
+      </div>
+      <div id="formDaftar" class="hidden">
+        <h2>Pendaftaran Perangkat Pertama</h2>
+        <label>Nama Lengkap (sesuai data HRD)</label>
+        <input type="text" id="regNama" placeholder="Contoh: FERI KRISDIANTO">
+        <label>4 Digit Terakhir No. HP (sesuai data HRD)</label>
+        <input type="tel" id="regHp4" inputmode="numeric" maxlength="4" placeholder="Contoh: 1234">
+        <label>Email (bebas, gunakan email aktif Anda)</label>
+        <input type="email" id="regEmail" placeholder="email.anda@gmail.com">
+        <label>Buat Kata Sandi (min. 6 karakter)</label>
+        <input type="password" id="regSandi" placeholder="Minimal 6 karakter">
+        <button id="btnDaftar" class="ok" onclick="doDaftar()">Daftarkan Perangkat &amp; Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appView" class="hidden">
+    <!-- TAB: DINAS LUAR -->
+    <div id="pane_dinas" class="pane card">
+      <h2>Laporan Dinas Luar</h2>
+      <label>Jenis Laporan</label>
+      <select id="dlJenis"></select>
+      <label>Nama Ruas (Ketik / Pilih Riwayat)</label>
+      <input type="text" id="dlRuas" list="listRuas" placeholder="Contoh: Jl. Raya Kepanjen">
+      <datalist id="listRuas"></datalist>
+      <label>Kecamatan (Otomatis dari GPS)</label>
+      <div class="row">
+        <input type="text" id="dlKecamatan" readonly placeholder="Membaca GPS...">
+        <button type="button" class="sec" style="margin-top:0;flex:0 0 95px;" onclick="bacaGPS(true)">Refresh GPS</button>
+      </div>
+      <div id="gpsInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+      <label>Dinas Terkait</label>
+      <select id="dlDinas"></select>
+      <label>Kendaraan Operasional</label>
+      <select id="dlKendaraan"></select>
+      <label>Keterangan (Opsional)</label>
+      <textarea id="dlKet" style="min-height:56px;" placeholder="Catatan singkat kondisi lapangan..."></textarea>
+      <label>Foto / PDF Bukti Lapangan (maks. 10 berkas, foto &lt; 24 jam)</label>
+      <input type="file" id="dlFoto" accept="image/*,.pdf" multiple onchange="infoBerkas(this,'dlFotoInfo')">
+      <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+      <button class="ok" id="btnKirimDL" onclick="submitDinasLuar()">Kirim Laporan Dinas Luar</button>
+    </div>
+
+    <!-- TAB: REIMBURSE -->
+    <div id="pane_reimburse" class="pane card hidden">
+      <h2>Form Reimburse</h2>
+      <label>Pilih Riwayat Dinas Luar (Maks 24 jam)</label>
+      <select id="rbDinasLuar"></select>
+      <label>Keterangan Dinas Luar</label>
+      <textarea id="rbKet" placeholder="Rincian keperluan dinas luar..."></textarea>
+      <label>Total Nominal (Rp)</label>
+      <input type="number" id="rbNominal" placeholder="50000">
+      <label>Foto Nota (Maks. 10 foto)</label>
+      <input type="file" id="rbFotos" accept="image/*" multiple>
+      <button id="btnKirimRB" class="ok" onclick="submitReimburse()">Ajukan Reimburse</button>
+    </div>
+
+    <!-- TAB: CUTI & IZIN -->
+    <div id="pane_cuti" class="pane card hidden">
+      <h2>Pengajuan Cuti &amp; Izin/Sakit</h2>
+      <div style="font-size:12px;margin-bottom:4px;">Sisa Jatah Cuti Anda: <strong id="lblSisaCuti">-</strong> hari</div>
+      <div id="lblAturanCuti" style="font-size:11px;color:var(--muted);margin-bottom:8px;">Cuti minimal H-14 sebelum tanggal cuti &amp; maksimal 21 hari sebelum tanggal resign.</div>
+      <label>Jenis Pengajuan</label>
+      <select id="ciJenis" onchange="toggleLampiranIzin()">
+        <option value="CUTI">Cuti Tahunan (Atasan → Manager HRD)</option>
+        <option value="IZIN">Izin Pribadi (Atasan → Manager HRD)</option>
+        <option value="SAKIT">Sakit (Atasan → Manager HRD)</option>
+      </select>
+      <div class="row">
+        <div><label>Tanggal Mulai</label><input type="date" id="ciMulai" onchange="syncBatasSelesai()"></div>
+        <div><label>Tanggal Selesai</label><input type="date" id="ciSelesai"></div>
+      </div>
+      <label>Alasan</label>
+      <textarea id="ciAlasan" placeholder="Jelaskan alasan pengajuan..."></textarea>
+      <div id="wrapLampiranIzin" class="hidden">
+        <label>Lampiran Surat Dokter / Bukti (Opsional)</label>
+        <input type="file" id="ciFoto" accept="image/*,.pdf">
+      </div>
+      <button id="btnKirimCI" class="ok" onclick="submitCutiIzin()">Kirim Pengajuan</button>
+    </div>
+
+    <!-- TAB: LAYANAN LAIN (RESIGN, SARAN, ADUAN, AKUN) -->
+    <div id="pane_lain" class="pane hidden">
+      <div class="card">
+        <h2>Pengajuan Resign (Minimal H-21)</h2>
+        <label>Tanggal Efektif Pengunduran Diri</label>
+        <input type="date" id="rsTanggal">
+        <label>Alasan Pengunduran Diri</label>
+        <textarea id="rsAlasan" placeholder="Alasan resign..."></textarea>
+        <button id="btnKirimRS" class="err" onclick="submitResign()">Kirim Pengajuan Resign</button>
+      </div>
+      <div class="card">
+        <h2>Saran &amp; Masukan</h2>
+        <label>Kategori</label>
+        <select id="srKategori">
+          <option value="Operasional">Operasional Lapangan</option>
+          <option value="Fasilitas">Fasilitas &amp; Kendaraan</option>
+          <option value="Sistem">Sistem Kerja &amp; HRD</option>
+        </select>
+        <label>Isi Saran / Masukan</label>
+        <textarea id="srIsi" placeholder="Tuliskan saran Anda..."></textarea>
+        <button id="btnKirimSR" onclick="submitSaran()">Kirim Saran</button>
+      </div>
+      <div class="card">
+        <h2>Form Aduan</h2>
+        <label><input type="checkbox" id="adAnonim" style="width:auto;margin-right:6px;"> Kirim sebagai Anonim (Identitas dirahasiakan)</label>
+        <label>Judul Aduan</label>
+        <input type="text" id="adJudul" placeholder="Ringkasan aduan">
+        <label>Detail Aduan</label>
+        <textarea id="adIsi" placeholder="Jelaskan kronologi atau keluhan..."></textarea>
+        <label>Lampiran Foto (Opsional)</label>
+        <input type="file" id="adFoto" accept="image/*,.pdf">
+        <button id="btnKirimAD" onclick="submitAduan()">Kirim Aduan</button>
+      </div>
+      <div class="card">
+        <h2>Pengaturan Akun &amp; Perangkat</h2>
+        <label>Tambah Email Cadangan</label>
+        <input type="email" id="addEmailVal" placeholder="email.lain@gmail.com">
+        <button id="btnTambahEmail" class="sec" onclick="doTambahEmail()">Daftarkan Email Tambahan</button>
+        <button id="btnRegBio" class="sec" onclick="registerBiometric()">Aktifkan Kunci Sidik Jari (WebAuthn)</button>
+        <button class="err" onclick="doLogout()">Keluar (Logout)</button>
+      </div>
+    </div>
+
+    <!-- TAB: RIWAYAT -->
+    <div id="pane_riwayat" class="pane card hidden">
+      <div class="row" style="align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;">Riwayat &amp; Antrean</h2>
+        <button class="sec" style="margin:0;flex:0 0 95px;" onclick="syncAll(true)">Muat Ulang</button>
+      </div>
+      <div id="riwayatList">Memuat data...</div>
+    </div>
+
+    <!-- TAB: PANEL APPROVAL -->
+    <div id="pane_approval" class="pane card hidden">
+      <h2>Panel Validasi / Approval</h2>
+      <div id="approvalList">Tidak ada pengajuan menunggu.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL APPROVAL -->
+<div id="approvalModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <h2 id="appModalTitle">Konfirmasi Approval</h2>
+    <label>Catatan Validator (Opsional)</label>
+    <textarea id="appModalCatatan" placeholder="Tulis catatan jika diperlukan..."></textarea>
+    <div class="row">
+      <button type="button" id="btnAppModalBatal" class="sec" onclick="tutupModalApproval()">Batal</button>
+      <button type="button" id="btnAppModalKirim" class="ok" onclick="konfirmasiApproval()">Kirim</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav id="bottomTabs" class="tabs hidden">
+  <button class="tab-btn active" onclick="openTab('dinas', this)">Dinas Luar</button>
+  <button class="tab-btn" onclick="openTab('reimburse', this)">Reimburse</button>
+  <button class="tab-btn" onclick="openTab('cuti', this)">Cuti/Izin</button>
+  <button class="tab-btn" onclick="openTab('lain', this)">Lainnya</button>
+  <button class="tab-btn" onclick="openTab('riwayat', this)">Riwayat</button>
+  <button id="btnTabApproval" class="tab-btn hidden" onclick="openTab('approval', this)">Approval</button>
+</nav>
+
+<script>
+const VERSI_APP = '1.0.1';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwhHZ413KJ2bE6jQgdrY6TgaODcLi6TJGcpDjxq-vfTNr2Dlt3zVXbf7mJ52a1ANfEYIg/exec';
+
+let state = {
+  user: null,
+  deviceId: '',
+  cacheVer: '',
+  dashboard: null,
+  gps: { lat: null, lng: null, kecamatan: '', ts: 0 },
+  pollMs: 600000,
+  busy: false,
+  queueRunning: false,
+  swWaiting: null,
+  pendingApproval: null
+};
+
+// ================= INDEXEDDB =================
+const DB_NAME = 'portal_karyawan_db';
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      if (!db.objectStoreNames.contains('queue')) db.createObjectStore('queue', { keyPath: 'id' });
+    };
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+
+async function idbGet(store, key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readonly');
+    const r = key ? tx.objectStore(store).get(key) : tx.objectStore(store).getAll();
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+
+async function idbPut(store, val, key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    if (key !== undefined) tx.objectStore(store).put(val, key);
+    else tx.objectStore(store).put(val);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function idbDelete(store, key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function initDeviceId() {
+  let lsId = localStorage.getItem('pk_device_id');
+  let dbId = null;
+  try { dbId = await idbGet('kv', 'device_id'); } catch (e) {}
+  let id = lsId || dbId;
+  if (!id) {
+    id = (crypto.randomUUID) ? ('DEV-' + crypto.randomUUID()) : ('DEV-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+  }
+  localStorage.setItem('pk_device_id', id);
+  try { await idbPut('kv', id, 'device_id'); } catch (e) {}
+  state.deviceId = id;
+}
+
+// ================= WEBAUTHN (SIDIK JARI) =================
+async function registerBiometric() {
+  if (!window.PublicKeyCredential) return showToast('Perangkat/browser tidak mendukung sidik jari WebAuthn.');
+  const btn = document.getElementById('btnRegBio');
+  btn.disabled = true;
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: 'Portal Karyawan' },
+        user: {
+          id: new TextEncoder().encode(state.user.userId),
+          name: state.user.email,
+          displayName: state.user.nama
+        },
+        pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
+        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+        timeout: 60000
+      }
+    });
+    const credId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+    const res = await apiCall({ action: 'simpanWebAuthn', userId: state.user.userId, deviceId: state.deviceId, webauthnId: credId });
+    if (!res.ok) return showToast(res.error || 'Gagal menyimpan kunci sidik jari.');
+    localStorage.setItem('pk_bio_id', credId);
+    localStorage.setItem('pk_bio_email', state.user.email);
+    showToast('Kunci sidik jari berhasil diaktifkan!');
+  } catch (e) {
+    showToast('Gagal mengaktifkan sidik jari: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function doBiometricLogin() {
+  const credId = localStorage.getItem('pk_bio_id');
+  const savedEmail = localStorage.getItem('pk_bio_email') || '';
+  const emailInput = document.getElementById('logEmail');
+  const email = (emailInput.value.trim() || savedEmail).trim();
+  if (!credId || !email) return showToast('Masukkan email terlebih dahulu.');
+  if (!emailInput.value.trim() && savedEmail) emailInput.value = savedEmail;
+  const btn = document.getElementById('btnBioLogin');
+  btn.disabled = true;
+  try {
+    const rawId = Uint8Array.from(atob(credId), c => c.charCodeAt(0));
+    await navigator.credentials.get({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        allowCredentials: [{ id: rawId, type: 'public-key' }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+    const res = await apiCall({
+      action: 'login', email, deviceId: state.deviceId, webauthnVerified: true, webauthnId: credId
+    });
+    if (res.ok) onLoginSuccess(res.user);
+    else showToast(res.error);
+  } catch (e) {
+    showToast('Verifikasi sidik jari dibatalkan atau gagal.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ================= API & KOMUNIKASI =================
+async function apiCall(payload) {
+  payload.versi = VERSI_APP;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 90000);
+  try {
+    const resp = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    const data = await resp.json();
+    if (data.code === 'OUTDATED') {
+      document.getElementById('outdatedBanner').classList.remove('hidden');
+    }
+    return data;
+  } catch (e) {
+    return { ok: false, network: true, error: 'Tidak dapat terhubung ke server. Coba lagi.' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function tglLokal(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function cekTotalUkuran(arr) {
+  if (arr.reduce((s, x) => s + String(x).length, 0) > 13000000) {
+    throw new Error('Total ukuran berkas terlalu besar (maks ±9 MB). Kurangi jumlah/ukuran berkas.');
+  }
+}
+
+function infoBerkas(inp, targetId) {
+  const n = inp.files.length, mb = Array.from(inp.files).reduce((s, f) => s + f.size, 0) / 1048576;
+  document.getElementById(targetId).textContent = n
+    ? n + ' berkas dipilih (' + mb.toFixed(1) + ' MB sebelum kompresi)' + (n > 10 ? ' — MAKS 10, kelebihan diabaikan' : '')
+    : '';
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+}
+
+// ================= AUTH FLOW =================
+function switchAuth(mode) {
+  document.getElementById('formLogin').classList.toggle('hidden', mode !== 'login');
+  document.getElementById('formDaftar').classList.toggle('hidden', mode !== 'daftar');
+  document.getElementById('btnTabLogin').classList.toggle('sec', mode !== 'login');
+  document.getElementById('btnTabDaftar').classList.toggle('sec', mode !== 'daftar');
+}
+
+async function doDaftar() {
+  const btn = document.getElementById('btnDaftar');
+  btn.disabled = true;
+  try {
+    const res = await apiCall({
+      action: 'daftarPertama',
+      namaLengkap: document.getElementById('regNama').value.trim(),
+      hp4: document.getElementById('regHp4').value.trim(),
+      email: document.getElementById('regEmail').value.trim(),
+      sandi: document.getElementById('regSandi').value,
+      deviceId: state.deviceId
+    });
+    if (res.ok) onLoginSuccess(res.user);
+    else showToast(res.error);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function doLogin() {
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true;
+  try {
+    const res = await apiCall({
+      action: 'login',
+      email: document.getElementById('logEmail').value.trim(),
+      sandi: document.getElementById('logSandi').value,
+      deviceId: state.deviceId
+    });
+    if (res.ok) onLoginSuccess(res.user);
+    else showToast(res.error);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function doTambahEmail() {
+  const btn = document.getElementById('btnTambahEmail');
+  btn.disabled = true;
+  try {
+    const res = await apiCall({
+      action: 'tambahEmail',
+      userId: state.user.userId,
+      deviceId: state.deviceId,
+      emailBaru: document.getElementById('addEmailVal').value.trim()
+    });
+    showToast(res.ok ? 'Email cadangan berhasil didaftarkan.' : res.error);
+    if (res.ok) document.getElementById('addEmailVal').value = '';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function aturBatasTanggal(user) {
+  const bypass = !!(user && user.isSuperAdmin);
+  const rsEl = document.getElementById('rsTanggal');
+  if (bypass) {
+    rsEl.removeAttribute('min');
+    document.getElementById('lblAturanCuti').textContent = 'Mode Super Admin: seluruh batas tanggal & approval di-bypass.';
+  } else {
+    const minResign = new Date();
+    minResign.setDate(minResign.getDate() + 21);
+    rsEl.min = tglLokal(minResign);
+    document.getElementById('lblAturanCuti').textContent = 'Cuti minimal H-14 sebelum tanggal cuti & maksimal 21 hari sebelum tanggal resign.';
+  }
+  toggleLampiranIzin();
+}
+
+function onLoginSuccess(user) {
+  state.user = user;
+  localStorage.setItem('pk_user', JSON.stringify(user));
+  document.getElementById('authView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  document.getElementById('bottomTabs').classList.remove('hidden');
+  document.getElementById('hdrUser').textContent = user.nama + ' — ' + (user.roleLabel && user.role !== 'STAF' ? user.roleLabel : (user.jabatan || user.divisi));
+  document.getElementById('btnTabApproval').classList.toggle('hidden', !user.isApprover);
+  aturBatasTanggal(user);
+  bacaGPS(false);
+  syncAll(true);
+  schedulePoll();
+}
+
+async function doLogout() {
+  try {
+    const q = await idbGet('queue');
+    if (q && q.length && !confirm('Masih ada ' + q.length + ' antrean offline yang belum terkirim. Yakin ingin keluar?')) return;
+  } catch (e) {}
+  localStorage.removeItem('pk_user');
+  localStorage.removeItem('pk_dashboard_cache');
+  state.user = null;
+  state.dashboard = null;
+  location.reload();
+}
+
+// ================= GPS, KOMPRESI FOTO, & VALIDASI WAKTU FOTO =================
+function bacaGPS(force) {
+  if (!navigator.geolocation) return showToast('GPS tidak didukung browser ini.');
+  document.getElementById('gpsInfo').textContent = 'Mengambil titik GPS akurat...';
+  navigator.geolocation.getCurrentPosition(async pos => {
+    state.gps.lat = pos.coords.latitude;
+    state.gps.lng = pos.coords.longitude;
+    state.gps.ts = Date.now();
+    state.gps.acc = pos.coords.accuracy;
+    document.getElementById('gpsInfo').textContent = 'GPS: ' + state.gps.lat.toFixed(5) + ', ' + state.gps.lng.toFixed(5) + ' (±' + Math.round(pos.coords.accuracy) + ' m)';
+    if (!state.user) return;
+    try {
+      const res = await apiCall({ action: 'reverseGeocode', userId: state.user.userId, deviceId: state.deviceId, lat: state.gps.lat, lng: state.gps.lng });
+      if (res.ok) {
+        state.gps.kecamatan = res.kecamatan;
+        document.getElementById('dlKecamatan').value = res.kecamatan;
+      }
+    } catch (e) {}
+  }, err => {
+    document.getElementById('gpsInfo').textContent = 'Gagal membaca GPS: ' + err.message;
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: force ? 0 : 60000 });
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = e => res({ dataUrl: e.target.result, name: file.name });
+    reader.onerror = () => rej(new Error('Gagal membaca file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function compressImageFile(file, check24h) {
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/')) {
+      if (file.size > 3 * 1024 * 1024) return rej(new Error('Ukuran PDF maksimal 3 MB.'));
+      return readFileAsDataUrl(file).then(obj => res(obj.dataUrl)).catch(rej);
+    }
+    if (check24h && file.lastModified && (Date.now() - file.lastModified > 24 * 60 * 60 * 1000)) {
+      return rej(new Error('Foto berasal dari galeri > 24 jam lalu. Harap gunakan foto kamera terbaru.'));
+    }
+    const reader = new FileReader();
+    reader.onerror = () => rej(new Error('Gagal membaca foto.'));
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = () => rej(new Error('Format foto tidak didukung (mis. HEIC). Gunakan kamera/JPG.'));
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 1024;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        res(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ================= ANTREAN OFFLINE & SYNC =================
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('pk_sync') : null;
+if (bc) bc.onmessage = () => renderRiwayat();
+
+async function enqueueAndSend(payload) {
+  payload.idPengajuan = payload.idPengajuan || ('PK-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+  payload.userId = state.user.userId;
+  payload.deviceId = state.deviceId;
+  payload.nama = state.user.nama;
+  payload.divisi = state.user.divisi;
+  payload.email = state.user.email;
+  payload.epochClient = Date.now();
+  payload.zonaWaktu = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jakarta';
+  const item = { id: payload.idPengajuan, createdAt: Date.now(), payload };
+  await idbPut('queue', item);
+  if (bc) bc.postMessage('queue_updated');
+  showToast('Menyimpan & mengirim data...');
+  await processQueue();
+  return true;
+}
+
+async function processQueue() {
+  if (state.queueRunning || !navigator.onLine || !state.user) return;
+  state.queueRunning = true;
+  try {
+    const items = await idbGet('queue');
+    let ada24Jam = false;
+    for (const item of items) {
+      if (item.rejected) continue;
+      if (Date.now() - item.createdAt > 24 * 60 * 60 * 1000) ada24Jam = true;
+      try {
+        const res = await apiCall(item.payload);
+        if (res.network) break;
+        if (res.ok || res.duplicate) {
+          await idbDelete('queue', item.id);
+          showToast(res.message || 'Data berhasil disinkronkan.');
+        } else if (res.permanent) {
+          item.rejected = res.error;
+          await idbPut('queue', item);
+          showToast('Ditolak: ' + res.error);
+        } else {
+          showToast('Gagal kirim: ' + res.error);
+        }
+      } catch (e) {
+        break;
+      }
+    }
+    const banner = document.getElementById('queueBanner');
+    if (ada24Jam) {
+      banner.textContent = 'Peringatan: Ada antrean offline tertunda lebih dari 24 jam.';
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
+    if (bc) bc.postMessage('queue_updated');
+  } finally {
+    state.queueRunning = false;
+  }
+}
+
+async function syncAll(forceFull) {
+  if (!state.user) return;
+  await processQueue();
+  try {
+    const res = await apiCall({
+      action: 'getDashboard',
+      userId: state.user.userId,
+      deviceId: state.deviceId,
+      cacheVer: state.cacheVer,
+      forceFull: !!forceFull
+    });
+    if (res.network) { state.pollMs = Math.min(state.pollMs * 2, 1800000); return; }
+    if (!res.ok) {
+      if (res.code === 'UNAUTHORIZED') doLogout();
+      return;
+    }
+    state.pollMs = 600000;
+    if (res.user) {
+      state.user = res.user;
+      localStorage.setItem('pk_user', JSON.stringify(res.user));
+      document.getElementById('btnTabApproval').classList.toggle('hidden', !res.user.isApprover);
+      aturBatasTanggal(res.user);
+    }
+    document.getElementById('lblSisaCuti').textContent = res.sisaCuti;
+    if (!res.unchanged) {
+      state.cacheVer = res.cacheVer;
+      state.dashboard = res;
+      localStorage.setItem('pk_dashboard_cache', JSON.stringify(res));
+      populateUI(res);
+    }
+    renderRiwayat();
+  } catch (e) {
+    state.pollMs = Math.min(state.pollMs * 2, 1800000);
+  }
+}
+
+function schedulePoll() {
+  const jitter = Math.floor(Math.random() * 30000);
+  setTimeout(() => {
+    if (document.hidden || !navigator.onLine) return schedulePoll();
+    syncAll(false).then(schedulePoll, schedulePoll);
+  }, state.pollMs + jitter);
+}
+
+function populateUI(d) {
+  const keep = ['dlJenis', 'dlDinas', 'dlKendaraan', 'rbDinasLuar'].map(id => [id, document.getElementById(id).value]);
+  document.getElementById('listRuas').innerHTML = (d.dropdowns.ruasList || []).map(r => `<option value="${esc(r)}">`).join('');
+  document.getElementById('dlJenis').innerHTML = (d.dropdowns.jenisList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('dlDinas').innerHTML = (d.dropdowns.dinasList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('dlKendaraan').innerHTML = (d.dropdowns.kendaraanList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  const dl24 = d.riwayat.dinasLuar24Jam || d.riwayat.dinasLuar || [];
+  document.getElementById('rbDinasLuar').innerHTML = dl24.length
+    ? dl24.map(r => `<option value="${esc(r.ID_PENGAJUAN)}">${esc(r.WAKTU_CLIENT)} - ${esc(r.NAMA_RUAS)} (${esc(r.KECAMATAN)})</option>`).join('')
+    : '<option value="">Belum ada riwayat Dinas Luar</option>';
+  keep.forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (v && Array.from(el.options).some(o => o.value === v)) el.value = v;
+  });
+
+  const appEl = document.getElementById('approvalList');
+  if (!d.approvalList || !d.approvalList.length) {
+    appEl.innerHTML = 'Tidak ada pengajuan menunggu validasi.';
+  } else {
+    appEl.innerHTML = d.approvalList.map(a => `
+      <div class="item">
+        <strong>[${esc(a.tipe)}] ${esc(a.NAMA)}</strong> (${esc(a.DIVISI)})
+        <span class="pill warn">${a.tahap === 'ATASAN' ? 'Tahap Atasan' : 'Tahap ' + esc(a.tahap)}</span><br>
+        <small>${esc(a.TGL_MULAI || a.TGL_EFEKTIF || '')} ${a.TGL_SELESAI ? 's/d ' + esc(a.TGL_SELESAI) : ''} — ${esc(a.ALASAN)}</small>
+        <div class="row" style="margin-top:6px;">
+          <button type="button" class="ok btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DISETUJUI">Setujui</button>
+          <button type="button" class="err btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DITOLAK">Tolak</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+async function hapusAntrean(id) {
+  await idbDelete('queue', id);
+  renderRiwayat();
+}
+
+async function renderRiwayat() {
+  const el = document.getElementById('riwayatList');
+  const queue = await idbGet('queue');
+  let html = '';
+  const tunggu = queue.filter(x => !x.rejected), ditolak = queue.filter(x => x.rejected);
+  if (tunggu.length) html += `<div class="banner"><strong>Antrean Offline (${tunggu.length}):</strong> Menunggu koneksi untuk dikirim.</div>`;
+  ditolak.forEach(x => {
+    html += `<div class="banner" style="background:#fee2e2;border-color:#f87171;color:#991b1b;"><strong>Ditolak server:</strong> ${esc(x.rejected)}<br><small>${esc(x.payload.action)} · ${esc(new Date(x.createdAt).toLocaleString('id-ID'))}</small>
+      <button type="button" class="err btn-del-queue" style="margin-top:6px;" data-id="${esc(x.id)}">Hapus dari antrean</button></div>`;
+  });
+  const d = state.dashboard;
+  if (!d) { el.innerHTML = html + 'Belum ada data.'; return; }
+  const addSection = (title, rows, statusKey, descFn) => {
+    if (!rows || !rows.length) return;
+    html += `<h3 style="font-size:13px;margin:12px 0 4px;">${esc(title)}</h3>`;
+    rows.slice(0, 8).forEach(r => {
+      const st = String(r[statusKey] || 'TERCATAT');
+      const cls = st.includes('SETUJU') || st === 'TERCATAT' ? 'ok' : (st.includes('TOLAK') ? 'err' : 'warn');
+      html += `<div class="item"><span class="pill ${cls}">${esc(st)}</span> ${descFn(r)}</div>`;
+    });
+  };
+  addSection('Dinas Luar', d.riwayat.dinasLuar, 'STATUS', r => `${r.JENIS_LAPORAN ? esc(r.JENIS_LAPORAN) + ': ' : ''}${esc(r.NAMA_RUAS)} (${esc(r.KECAMATAN)})`);
+  addSection('Reimburse', d.riwayat.reimburse, 'STATUS', r => `Rp ${Number(r.NOMINAL).toLocaleString('id-ID')} - ${esc(r.KETERANGAN_DINAS_LUAR)}`);
+  addSection('Cuti', d.riwayat.cuti, 'STATUS_FINAL', r => `${esc(r.TGL_MULAI)} s/d ${esc(r.TGL_SELESAI)} (${esc(r.ATASAN_TUJUAN)})`);
+  addSection('Izin/Sakit', d.riwayat.izinSakit, 'STATUS_FINAL', r => `${esc(r.JENIS)}: ${esc(r.TGL_MULAI)}`);
+  addSection('Resign', d.riwayat.resign, 'STATUS', r => `Efektif: ${esc(r.TGL_EFEKTIF)}`);
+  el.innerHTML = html || 'Belum ada riwayat pengajuan.';
+}
+
+// ================= SUBMIT HANDLERS =================
+function ambilGPSAkurat(maksMs, targetM) {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error('GPS tidak didukung browser ini.'));
+    let best = null, selesai = false, wid = null;
+    const tm = setTimeout(fin, maksMs);
+    function fin() {
+      if (selesai) return;
+      selesai = true;
+      clearTimeout(tm);
+      if (wid !== null) navigator.geolocation.clearWatch(wid);
+      best ? res(best) : rej(new Error('Tidak dapat membaca GPS. Aktifkan lokasi & izinkan akses lokasi.'));
+    }
+    wid = navigator.geolocation.watchPosition(pos => {
+      const c = pos.coords;
+      if (!best || c.accuracy < best.acc) best = { lat: c.latitude, lng: c.longitude, acc: c.accuracy, ts: pos.timestamp || Date.now() };
+      if (best.acc <= targetM) fin();
+    }, err => {
+      if (!best) {
+        selesai = true;
+        clearTimeout(tm);
+        if (wid !== null) navigator.geolocation.clearWatch(wid);
+        rej(new Error('GPS: ' + err.message));
+      }
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: maksMs });
+  });
+}
+
+async function submitDinasLuar() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const jenisLaporan = document.getElementById('dlJenis').value;
+  const namaRuas = document.getElementById('dlRuas').value.trim();
+  const dinasTerkait = document.getElementById('dlDinas').value;
+  const kendaraan = document.getElementById('dlKendaraan').value;
+  const inp = document.getElementById('dlFoto');
+  const files = Array.from(inp.files).slice(0, 10);
+  if (!jenisLaporan || !dinasTerkait || !kendaraan) return showToast('Data pilihan belum termuat. Tunggu sebentar atau muat ulang.');
+  if (namaRuas.length < 3) return showToast('Nama Ruas minimal 3 karakter.');
+  if (!files.length) return showToast('Minimal 1 foto/berkas bukti lapangan wajib diisi.');
+  const btn = document.getElementById('btnKirimDL');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    showToast('Mengunci titik GPS (maks. 15 detik)...');
+    let g;
+    try { g = await ambilGPSAkurat(15000, 20); }
+    catch (e) {
+      if (state.gps.lat && Date.now() - state.gps.ts < 10 * 60000) {
+        g = { lat: state.gps.lat, lng: state.gps.lng, acc: state.gps.acc || 9999, ts: state.gps.ts };
+      } else {
+        throw e;
+      }
+    }
+    state.gps.lat = g.lat; state.gps.lng = g.lng; state.gps.acc = g.acc; state.gps.ts = Date.now();
+    document.getElementById('gpsInfo').textContent = 'GPS terkunci: ' + g.lat.toFixed(6) + ', ' + g.lng.toFixed(6) + ' (±' + Math.round(g.acc) + ' m)' + (g.acc > 100 ? ' — akurasi rendah, tetap dicatat' : '');
+    const fotos = [];
+    for (const f of files) fotos.push(await compressImageFile(f, true));
+    cekTotalUkuran(fotos);
+    const ok = await enqueueAndSend({
+      action: 'submitDinasLuar',
+      jenisLaporan,
+      namaRuas,
+      keterangan: document.getElementById('dlKet').value.trim(),
+      kecamatan: document.getElementById('dlKecamatan').value,
+      lat: g.lat, lng: g.lng, akurasi: Math.round(g.acc), gpsEpoch: g.ts,
+      dinasTerkait,
+      kendaraan,
+      fotos
+    });
+    if (ok) {
+      document.getElementById('dlRuas').value = '';
+      document.getElementById('dlKet').value = '';
+      inp.value = '';
+      document.getElementById('dlFotoInfo').textContent = '';
+      syncAll(true);
+    }
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+async function submitReimburse() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const idDinasLuar = document.getElementById('rbDinasLuar').value;
+  const ket = document.getElementById('rbKet').value.trim();
+  const nominal = Number(document.getElementById('rbNominal').value);
+  const files = Array.from(document.getElementById('rbFotos').files).slice(0, 10);
+  if (!idDinasLuar) return showToast('Pilih riwayat Dinas Luar terlebih dahulu.');
+  if (ket.length < 5) return showToast('Keterangan minimal 5 karakter.');
+  if (!isFinite(nominal) || nominal < 1) return showToast('Nominal wajib diisi dengan benar.');
+  if (!files.length) return showToast('Foto nota wajib diunggah.');
+  const btn = document.getElementById('btnKirimRB');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    const fotos = [];
+    for (const f of files) fotos.push(await compressImageFile(f, false));
+    cekTotalUkuran(fotos);
+    const ok = await enqueueAndSend({ action: 'submitReimburse', idDinasLuar, keteranganDinasLuar: ket, nominal, fotos });
+    if (ok) {
+      document.getElementById('rbKet').value = '';
+      document.getElementById('rbNominal').value = '';
+      document.getElementById('rbFotos').value = '';
+      syncAll(true);
+    }
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+function syncBatasSelesai() {
+  const mulaiEl = document.getElementById('ciMulai');
+  const selesaiEl = document.getElementById('ciSelesai');
+  if (mulaiEl.value) {
+    selesaiEl.min = mulaiEl.value;
+    if (selesaiEl.value && selesaiEl.value < mulaiEl.value) {
+      selesaiEl.value = mulaiEl.value;
+    }
+  }
+}
+
+function toggleLampiranIzin() {
+  const jenis = document.getElementById('ciJenis').value;
+  document.getElementById('wrapLampiranIzin').classList.toggle('hidden', jenis === 'CUTI');
+  const mulaiEl = document.getElementById('ciMulai');
+  const selesaiEl = document.getElementById('ciSelesai');
+  if (state.user && state.user.isSuperAdmin) {
+    mulaiEl.removeAttribute('min');
+    selesaiEl.removeAttribute('min');
+    syncBatasSelesai();
+    return;
+  }
+  const d = new Date();
+  if (jenis === 'CUTI') {
+    d.setDate(d.getDate() + 14);
+  } else if (jenis === 'SAKIT') {
+    d.setDate(d.getDate() - 14);
+  }
+  const minStr = tglLokal(d);
+  mulaiEl.min = minStr;
+  selesaiEl.min = minStr;
+  syncBatasSelesai();
+}
+
+async function submitCutiIzin() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const jenis = document.getElementById('ciJenis').value;
+  const tglMulai = document.getElementById('ciMulai').value;
+  const tglSelesai = document.getElementById('ciSelesai').value;
+  const alasan = document.getElementById('ciAlasan').value.trim();
+  if (!tglMulai || !tglSelesai) return showToast('Tanggal mulai dan tanggal selesai wajib diisi.');
+  if (tglSelesai < tglMulai) return showToast('Tanggal selesai tidak boleh sebelum tanggal mulai.');
+  if (alasan.length < 5) return showToast('Alasan minimal 5 karakter.');
+  const btn = document.getElementById('btnKirimCI');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    let fotoBase64 = '';
+    const f = document.getElementById('ciFoto').files[0];
+    if (f && jenis !== 'CUTI') fotoBase64 = await compressImageFile(f, false);
+    const ok = await enqueueAndSend({
+      action: jenis === 'CUTI' ? 'submitCuti' : 'submitIzinSakit',
+      jenis, tglMulai, tglSelesai, alasan, fotoBase64
+    });
+    if (ok) {
+      document.getElementById('ciAlasan').value = '';
+      document.getElementById('ciFoto').value = '';
+      syncAll(true);
+    }
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+async function submitResign() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const tglEfektif = document.getElementById('rsTanggal').value;
+  const alasan = document.getElementById('rsAlasan').value.trim();
+  if (!tglEfektif) return showToast('Tanggal efektif wajib diisi.');
+  if (alasan.length < 10) return showToast('Alasan resign minimal 10 karakter.');
+  const btn = document.getElementById('btnKirimRS');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    const ok = await enqueueAndSend({ action: 'submitResign', tglEfektif, alasan });
+    if (ok) {
+      document.getElementById('rsAlasan').value = '';
+      syncAll(true);
+    }
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+async function submitSaran() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const isiSaran = document.getElementById('srIsi').value.trim();
+  if (isiSaran.length < 5) return showToast('Isi saran minimal 5 karakter.');
+  const btn = document.getElementById('btnKirimSR');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    const ok = await enqueueAndSend({ action: 'submitSaran', kategori: document.getElementById('srKategori').value, isiSaran });
+    if (ok) document.getElementById('srIsi').value = '';
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+async function submitAduan() {
+  if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
+  const judulAduan = document.getElementById('adJudul').value.trim();
+  const isiAduan = document.getElementById('adIsi').value.trim();
+  if (judulAduan.length < 3) return showToast('Judul aduan minimal 3 karakter.');
+  if (isiAduan.length < 10) return showToast('Detail aduan minimal 10 karakter.');
+  const btn = document.getElementById('btnKirimAD');
+  btn.disabled = true;
+  state.busy = true;
+  try {
+    let fotoBase64 = '';
+    const f = document.getElementById('adFoto').files[0];
+    if (f) fotoBase64 = await compressImageFile(f, false);
+    const ok = await enqueueAndSend({
+      action: 'submitAduan',
+      isAnonim: document.getElementById('adAnonim').checked,
+      judulAduan, isiAduan, fotoBase64
+    });
+    if (ok) {
+      document.getElementById('adJudul').value = '';
+      document.getElementById('adIsi').value = '';
+      document.getElementById('adFoto').value = '';
+    }
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    state.busy = false;
+    btn.disabled = false;
+  }
+}
+
+// ================= APPROVAL MODAL & EVENT DELEGATION =================
+function bukaModalApproval(tipe, idPengajuan, keputusan) {
+  state.pendingApproval = { tipe, idPengajuan, keputusan };
+  document.getElementById('appModalTitle').textContent = (keputusan === 'DISETUJUI' ? 'Setujui ' : 'Tolak ') + tipe;
+  document.getElementById('appModalCatatan').value = '';
+  const btn = document.getElementById('btnAppModalKirim');
+  btn.className = keputusan === 'DISETUJUI' ? 'ok' : 'err';
+  btn.textContent = keputusan === 'DISETUJUI' ? 'Setujui' : 'Tolak';
+  document.getElementById('approvalModal').classList.remove('hidden');
+}
+
+function tutupModalApproval() {
+  state.pendingApproval = null;
+  document.getElementById('approvalModal').classList.add('hidden');
+}
+
+async function konfirmasiApproval() {
+  const pending = state.pendingApproval;
+  if (!pending) return;
+  const { tipe, idPengajuan, keputusan } = pending;
+  const catatan = document.getElementById('appModalCatatan').value.trim();
+  const btn = document.getElementById('btnAppModalKirim');
+  const btnBatal = document.getElementById('btnAppModalBatal');
+  btn.disabled = true;
+  btnBatal.disabled = true;
+  try {
+    const res = await apiCall({
+      action: 'prosesApproval',
+      userId: state.user.userId,
+      deviceId: state.deviceId,
+      tipe, idPengajuan, keputusan, catatan
+    });
+    tutupModalApproval();
+    showToast(res.ok ? res.message : res.error);
+    if (res.ok) syncAll(true);
+  } finally {
+    btn.disabled = false;
+    btnBatal.disabled = false;
+  }
+}
+
+document.getElementById('approvalList').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-app-action');
+  if (!btn) return;
+  bukaModalApproval(btn.dataset.tipe, btn.dataset.id, btn.dataset.putusan);
+});
+
+document.getElementById('riwayatList').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-del-queue');
+  if (!btn) return;
+  hapusAntrean(btn.dataset.id);
+});
+
+function openTab(name, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.add('hidden'));
+  document.getElementById('pane_' + name).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (name === 'riwayat') renderRiwayat();
+  if (name === 'dinas' && (!state.gps.ts || Date.now() - state.gps.ts > 60000)) bacaGPS(false);
+}
+
+// ================= INIT & SERVICE WORKER =================
+function applySwUpdate() {
+  if (state.swWaiting) {
+    state.swWaiting.postMessage({ type: 'SKIP_WAITING' });
+  } else {
+    location.reload();
+  }
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.user) syncAll(false); });
+window.addEventListener('online', () => {
+  document.getElementById('netBadge').textContent = 'Online';
+  processQueue();
+});
+window.addEventListener('offline', () => {
+  document.getElementById('netBadge').textContent = 'Offline';
+});
+
+(async function bootstrap() {
+  document.getElementById('verBadge').textContent = 'v' + VERSI_APP;
+  document.getElementById('netBadge').textContent = navigator.onLine ? 'Online' : 'Offline';
+  await initDeviceId();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+  const oldQ = localStorage.getItem('pk_offline_queue');
+  if (oldQ) {
+    try {
+      const parsed = JSON.parse(oldQ);
+      for (const x of parsed) await idbPut('queue', x);
+      localStorage.removeItem('pk_offline_queue');
+    } catch (e) {}
+  }
+
+  if (localStorage.getItem('pk_bio_id')) {
+    document.getElementById('btnBioLogin').classList.remove('hidden');
+    const bioEmail = localStorage.getItem('pk_bio_email');
+    if (bioEmail) document.getElementById('logEmail').value = bioEmail;
+  }
+
+  const savedUser = localStorage.getItem('pk_user');
+  if (savedUser) {
+    try {
+      const parsedUser = JSON.parse(savedUser);
+      const cachedDash = localStorage.getItem('pk_dashboard_cache');
+      if (cachedDash) {
+        try {
+          state.dashboard = JSON.parse(cachedDash);
+          populateUI(state.dashboard);
+        } catch (e) {}
+      }
+      onLoginSuccess(parsedUser);
+    } catch (e) {
+      localStorage.removeItem('pk_user');
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      if (reg.waiting) {
+        state.swWaiting = reg.waiting;
+        document.getElementById('updateBanner').classList.remove('hidden');
+      }
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            state.swWaiting = nw;
+            document.getElementById('updateBanner').classList.remove('hidden');
+            showToast('Versi baru aplikasi siap! Klik Muat Ulang untuk memperbarui.');
+          }
+        });
+      });
+    }).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
