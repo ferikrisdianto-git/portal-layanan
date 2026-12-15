@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://drive.google.com https://lh3.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#060b19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Portal Layanan Karyawan</title>
@@ -12,72 +12,456 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root { --bg:#f1f5f9; --card:#ffffff; --primary:#0f172a; --accent:#2563eb; --ok:#16a34a; --warn:#d97706; --err:#dc2626; --text:#1e293b; --muted:#64748b; }
-* { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-body { margin:0; background:var(--bg); color:var(--text); padding-bottom:76px; }
-header { background:var(--primary); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:20; }
-header h1 { margin:0; font-size:16px; font-weight:700; }
-.badge { font-size:11px; padding:3px 8px; border-radius:99px; background:#1e293b; color:#e2e8f0; }
-.container { max-width:540px; margin:14px auto; padding:0 12px; }
-.card { background:var(--card); border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
-h2 { margin:0 0 12px; font-size:16px; }
-label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
-input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; }
-textarea { min-height:80px; resize:vertical; }
-button { width:100%; padding:11px 14px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:var(--accent); color:#fff; margin-top:12px; }
-button.sec { background:#e2e8f0; color:var(--text); }
-button.ok { background:var(--ok); }
-button.err { background:var(--err); }
-button:disabled { opacity:0.6; cursor:not-allowed; }
-.row { display:flex; gap:8px; }
-.row > * { flex:1; }
-.hidden { display:none !important; }
-.tabs { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #cbd5e1; display:flex; overflow-x:auto; z-index:25; }
-.tab-btn { flex:1; min-width:68px; padding:9px 4px; font-size:11px; background:none; color:var(--muted); margin:0; border-radius:0; border-top:3px solid transparent; }
-.tab-btn.active { color:var(--accent); border-top-color:var(--accent); font-weight:700; }
-.toast { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; z-index:99; box-shadow:0 4px 12px rgba(0,0,0,0.2); max-width:90%; text-align:center; }
-.banner { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:12px; }
-.item { border-bottom:1px solid #e2e8f0; padding:10px 0; font-size:13px; }
-.item:last-child { border-bottom:none; }
-.pill { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; background:#e2e8f0; }
-.pill.ok { background:#dcfce7; color:#166534; }
-.pill.err { background:#fee2e2; color:#991b1b; }
-.pill.warn { background:#fef3c7; color:#92400e; }
-.modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:100; }
-.modal-box { background:#fff; border-radius:12px; padding:16px; width:100%; max-width:420px; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+:root {
+  --bg: #060b19;
+  --card: rgba(15, 23, 42, 0.72);
+  --card-border: rgba(56, 189, 248, 0.18);
+  --primary: rgba(6, 11, 25, 0.85);
+  --accent: #06b6d4;
+  --accent-2: #3b82f6;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --input-bg: rgba(2, 6, 23, 0.65);
+  --input-border: rgba(148, 163, 184, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 22%, rgba(59, 130, 246, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.12), transparent 45%);
+  background-attachment: fixed;
+  color: var(--text);
+  padding-bottom: 92px;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--primary);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--card-border);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #f8fafc, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#hdrUser {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  letter-spacing: 0.2px;
+}
+
+.container {
+  max-width: 540px;
+  margin: 16px auto;
+  padding: 0 14px;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.2px;
+}
+
+h3 {
+  color: #38bdf8;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 12px 0 5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--input-bg);
+  color: var(--text);
+  color-scheme: dark;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+select option {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #475569;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+
+input[readonly] {
+  color: #7dd3fc;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+input[type="file"] {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input[type="file"]::file-selector-button {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-right: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  margin-top: 14px;
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.28);
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+button.sec {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+button.ok {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+}
+
+button.err {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Dropdown / Accordion untuk Tab Lainnya */
+details.acc {
+  padding: 0;
+  overflow: hidden;
+}
+
+details.acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+details.acc > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.acc > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #38bdf8;
+  border-bottom: 2px solid #38bdf8;
+  transform: rotate(45deg);
+  transition: transform 0.22s ease;
+  margin-left: 10px;
+}
+
+details.acc[open] > summary {
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.05);
+}
+
+details.acc[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+details.acc .acc-body {
+  padding: 4px 18px 18px;
+}
+
+/* Floating Dock Bottom Navigation */
+.tabs {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 18px;
+  padding: 4px;
+  display: flex;
+  overflow-x: auto;
+  z-index: 25;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 58px;
+  padding: 7px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  margin: 0;
+  border-radius: 13px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.tab-btn svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-btn.active {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  z-index: 99;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(6, 182, 212, 0.2);
+  max-width: 90%;
+  text-align: center;
+}
+
+.banner {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.item {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 11px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  margin-right: 4px;
+  letter-spacing: 0.2px;
+}
+
+.pill.ok {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.pill.err {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.pill.warn {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #0f172a;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 18px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
 </style>
 </head>
 <body>
 <header>
   <div>
     <h1>Portal Karyawan</h1>
-    <div id="hdrUser" style="font-size:11px;color:#94a3b8;">Belum masuk</div>
+    <div id="hdrUser">Belum masuk</div>
   </div>
   <div style="display:flex;gap:6px;align-items:center;">
     <span id="netBadge" class="badge">Online</span>
     <span class="badge" id="verBadge">v1.0.1</span>
   </div>
 </header>
-
 <div id="toast" class="toast hidden"></div>
-
 <div class="container">
   <div id="outdatedBanner" class="banner hidden">
     Versi aplikasi Anda sudah usang.
-    <button onclick="applySwUpdate()" style="margin-top:6px;">Perbarui Sekarang</button>
+    <button onclick="applySwUpdate()" style="margin-top:8px;">Perbarui Sekarang</button>
   </div>
-  <div id="updateBanner" class="banner hidden" style="background:#dbeafe;border-color:#3b82f6;color:#1e3a8a;">
+  <div id="updateBanner" class="banner hidden" style="background:rgba(59,130,246,0.16);border-color:rgba(59,130,246,0.45);color:#93c5fd;">
     Pembaruan aplikasi tersedia.
-    <button onclick="applySwUpdate()" style="margin-top:6px;">Muat Ulang &amp; Perbarui</button>
+    <button onclick="applySwUpdate()" style="margin-top:8px;">Muat Ulang &amp; Perbarui</button>
   </div>
   <div id="queueBanner" class="banner hidden"></div>
 
   <!-- AUTH VIEW -->
   <div id="authView">
     <div class="card">
-      <div class="row" style="margin-bottom:10px;">
-        <button id="btnTabLogin" onclick="switchAuth('login')">Masuk</button>
-        <button id="btnTabDaftar" class="sec" onclick="switchAuth('daftar')">Daftar Pertama Kali</button>
+      <div class="row" style="margin-bottom:12px;">
+        <button id="btnTabLogin" style="margin-top:0;" onclick="switchAuth('login')">Masuk</button>
+        <button id="btnTabDaftar" class="sec" style="margin-top:0;" onclick="switchAuth('daftar')">Daftar Pertama Kali</button>
       </div>
       <div id="formLogin">
         <h2>Masuk Portal</h2>
@@ -116,9 +500,9 @@ button:disabled { opacity:0.6; cursor:not-allowed; }
       <label>Kecamatan (Otomatis dari GPS)</label>
       <div class="row">
         <input type="text" id="dlKecamatan" readonly placeholder="Membaca GPS...">
-        <button type="button" class="sec" style="margin-top:0;flex:0 0 95px;" onclick="bacaGPS(true)">Refresh GPS</button>
+        <button type="button" class="sec" style="margin-top:0;flex:0 0 104px;" onclick="bacaGPS(true)">Refresh GPS</button>
       </div>
-      <div id="gpsInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+      <div id="gpsInfo" style="font-size:11px;color:var(--muted);margin-top:5px;"></div>
       <label>Dinas Terkait</label>
       <select id="dlDinas"></select>
       <label>Kendaraan Operasional</label>
@@ -127,7 +511,7 @@ button:disabled { opacity:0.6; cursor:not-allowed; }
       <textarea id="dlKet" style="min-height:56px;" placeholder="Catatan singkat kondisi lapangan..."></textarea>
       <label>Foto / PDF Bukti Lapangan (maks. 10 berkas, foto &lt; 24 jam)</label>
       <input type="file" id="dlFoto" accept="image/*,.pdf" multiple onchange="infoBerkas(this,'dlFotoInfo')">
-      <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+      <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:5px;"></div>
       <button class="ok" id="btnKirimDL" onclick="submitDinasLuar()">Kirim Laporan Dinas Luar</button>
     </div>
 
@@ -148,7 +532,7 @@ button:disabled { opacity:0.6; cursor:not-allowed; }
     <!-- TAB: CUTI & IZIN -->
     <div id="pane_cuti" class="pane card hidden">
       <h2>Pengajuan Cuti &amp; Izin/Sakit</h2>
-      <div style="font-size:12px;margin-bottom:4px;">Sisa Jatah Cuti Anda: <strong id="lblSisaCuti">-</strong> hari</div>
+      <div style="font-size:12px;margin-bottom:4px;">Sisa Jatah Cuti Anda: <strong id="lblSisaCuti" style="color:#38bdf8;">-</strong> hari</div>
       <div id="lblAturanCuti" style="font-size:11px;color:var(--muted);margin-bottom:8px;">Cuti minimal H-14 sebelum tanggal cuti &amp; maksimal 21 hari sebelum tanggal resign.</div>
       <label>Jenis Pengajuan</label>
       <select id="ciJenis" onchange="toggleLampiranIzin()">
@@ -169,54 +553,65 @@ button:disabled { opacity:0.6; cursor:not-allowed; }
       <button id="btnKirimCI" class="ok" onclick="submitCutiIzin()">Kirim Pengajuan</button>
     </div>
 
-    <!-- TAB: LAYANAN LAIN (RESIGN, SARAN, ADUAN, AKUN) -->
+    <!-- TAB: LAYANAN LAIN (DROPDOWN ACCORDION) -->
     <div id="pane_lain" class="pane hidden">
-      <div class="card">
-        <h2>Pengajuan Resign (Minimal H-21)</h2>
-        <label>Tanggal Efektif Pengunduran Diri</label>
-        <input type="date" id="rsTanggal">
-        <label>Alasan Pengunduran Diri</label>
-        <textarea id="rsAlasan" placeholder="Alasan resign..."></textarea>
-        <button id="btnKirimRS" class="err" onclick="submitResign()">Kirim Pengajuan Resign</button>
-      </div>
-      <div class="card">
-        <h2>Saran &amp; Masukan</h2>
-        <label>Kategori</label>
-        <select id="srKategori">
-          <option value="Operasional">Operasional Lapangan</option>
-          <option value="Fasilitas">Fasilitas &amp; Kendaraan</option>
-          <option value="Sistem">Sistem Kerja &amp; HRD</option>
-        </select>
-        <label>Isi Saran / Masukan</label>
-        <textarea id="srIsi" placeholder="Tuliskan saran Anda..."></textarea>
-        <button id="btnKirimSR" onclick="submitSaran()">Kirim Saran</button>
-      </div>
-      <div class="card">
-        <h2>Form Aduan</h2>
-        <label><input type="checkbox" id="adAnonim" style="width:auto;margin-right:6px;"> Kirim sebagai Anonim (Identitas dirahasiakan)</label>
-        <label>Judul Aduan</label>
-        <input type="text" id="adJudul" placeholder="Ringkasan aduan">
-        <label>Detail Aduan</label>
-        <textarea id="adIsi" placeholder="Jelaskan kronologi atau keluhan..."></textarea>
-        <label>Lampiran Foto (Opsional)</label>
-        <input type="file" id="adFoto" accept="image/*,.pdf">
-        <button id="btnKirimAD" onclick="submitAduan()">Kirim Aduan</button>
-      </div>
-      <div class="card">
-        <h2>Pengaturan Akun &amp; Perangkat</h2>
-        <label>Tambah Email Cadangan</label>
-        <input type="email" id="addEmailVal" placeholder="email.lain@gmail.com">
-        <button id="btnTambahEmail" class="sec" onclick="doTambahEmail()">Daftarkan Email Tambahan</button>
-        <button id="btnRegBio" class="sec" onclick="registerBiometric()">Aktifkan Kunci Sidik Jari (WebAuthn)</button>
-        <button class="err" onclick="doLogout()">Keluar (Logout)</button>
-      </div>
+      <details class="card acc">
+        <summary>Pengajuan Resign (Minimal H-21)</summary>
+        <div class="acc-body">
+          <label>Tanggal Efektif Pengunduran Diri</label>
+          <input type="date" id="rsTanggal">
+          <label>Alasan Pengunduran Diri</label>
+          <textarea id="rsAlasan" placeholder="Alasan resign..."></textarea>
+          <button id="btnKirimRS" class="err" onclick="submitResign()">Kirim Pengajuan Resign</button>
+        </div>
+      </details>
+
+      <details class="card acc">
+        <summary>Saran &amp; Masukan</summary>
+        <div class="acc-body">
+          <label>Kategori</label>
+          <select id="srKategori">
+            <option value="Operasional">Operasional Lapangan</option>
+            <option value="Fasilitas">Fasilitas &amp; Kendaraan</option>
+            <option value="Sistem">Sistem Kerja &amp; HRD</option>
+          </select>
+          <label>Isi Saran / Masukan</label>
+          <textarea id="srIsi" placeholder="Tuliskan saran Anda..."></textarea>
+          <button id="btnKirimSR" onclick="submitSaran()">Kirim Saran</button>
+        </div>
+      </details>
+
+      <details class="card acc">
+        <summary>Form Aduan</summary>
+        <div class="acc-body">
+          <label><input type="checkbox" id="adAnonim" style="width:auto;margin-right:6px;"> Kirim sebagai Anonim (Identitas dirahasiakan)</label>
+          <label>Judul Aduan</label>
+          <input type="text" id="adJudul" placeholder="Ringkasan aduan">
+          <label>Detail Aduan</label>
+          <textarea id="adIsi" placeholder="Jelaskan kronologi atau keluhan..."></textarea>
+          <label>Lampiran Foto (Opsional)</label>
+          <input type="file" id="adFoto" accept="image/*,.pdf">
+          <button id="btnKirimAD" onclick="submitAduan()">Kirim Aduan</button>
+        </div>
+      </details>
+
+      <details class="card acc" open>
+        <summary>Pengaturan Akun &amp; Perangkat</summary>
+        <div class="acc-body">
+          <label>Tambah Email Cadangan</label>
+          <input type="email" id="addEmailVal" placeholder="email.lain@gmail.com">
+          <button id="btnTambahEmail" class="sec" onclick="doTambahEmail()">Daftarkan Email Tambahan</button>
+          <button id="btnRegBio" class="sec" onclick="registerBiometric()">Aktifkan Kunci Sidik Jari (WebAuthn)</button>
+          <button class="err" onclick="doLogout()">Keluar (Logout)</button>
+        </div>
+      </details>
     </div>
 
     <!-- TAB: RIWAYAT -->
     <div id="pane_riwayat" class="pane card hidden">
-      <div class="row" style="align-items:center;margin-bottom:8px;">
+      <div class="row" style="align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Riwayat &amp; Antrean</h2>
-        <button class="sec" style="margin:0;flex:0 0 95px;" onclick="syncAll(true)">Muat Ulang</button>
+        <button class="sec" style="margin:0;flex:0 0 100px;" onclick="syncAll(true)">Muat Ulang</button>
       </div>
       <div id="riwayatList">Memuat data...</div>
     </div>
@@ -244,12 +639,30 @@ button:disabled { opacity:0.6; cursor:not-allowed; }
 
 <!-- BOTTOM NAVIGATION -->
 <nav id="bottomTabs" class="tabs hidden">
-  <button class="tab-btn active" onclick="openTab('dinas', this)">Dinas Luar</button>
-  <button class="tab-btn" onclick="openTab('reimburse', this)">Reimburse</button>
-  <button class="tab-btn" onclick="openTab('cuti', this)">Cuti/Izin</button>
-  <button class="tab-btn" onclick="openTab('lain', this)">Lainnya</button>
-  <button class="tab-btn" onclick="openTab('riwayat', this)">Riwayat</button>
-  <button id="btnTabApproval" class="tab-btn hidden" onclick="openTab('approval', this)">Approval</button>
+  <button class="tab-btn active" onclick="openTab('dinas', this)">
+    <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+    <span>Dinas</span>
+  </button>
+  <button class="tab-btn" onclick="openTab('reimburse', this)">
+    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+    <span>Reimburse</span>
+  </button>
+  <button class="tab-btn" onclick="openTab('cuti', this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Cuti/Izin</span>
+  </button>
+  <button class="tab-btn" onclick="openTab('lain', this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Lainnya</span>
+  </button>
+  <button class="tab-btn" onclick="openTab('riwayat', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span>Riwayat</span>
+  </button>
+  <button id="btnTabApproval" class="tab-btn hidden" onclick="openTab('approval', this)">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Approval</span>
+  </button>
 </nav>
 
 <script>
@@ -271,6 +684,7 @@ let state = {
 
 // ================= INDEXEDDB =================
 const DB_NAME = 'portal_karyawan_db';
+
 function openDB() {
   return new Promise((res, rej) => {
     const req = indexedDB.open(DB_NAME, 1);
@@ -734,7 +1148,6 @@ function populateUI(d) {
     const el = document.getElementById(id);
     if (v && Array.from(el.options).some(o => o.value === v)) el.value = v;
   });
-
   const appEl = document.getElementById('approvalList');
   if (!d.approvalList || !d.approvalList.length) {
     appEl.innerHTML = 'Tidak ada pengajuan menunggu validasi.';
@@ -744,7 +1157,7 @@ function populateUI(d) {
         <strong>[${esc(a.tipe)}] ${esc(a.NAMA)}</strong> (${esc(a.DIVISI)})
         <span class="pill warn">${a.tahap === 'ATASAN' ? 'Tahap Atasan' : 'Tahap ' + esc(a.tahap)}</span><br>
         <small>${esc(a.TGL_MULAI || a.TGL_EFEKTIF || '')} ${a.TGL_SELESAI ? 's/d ' + esc(a.TGL_SELESAI) : ''} — ${esc(a.ALASAN)}</small>
-        <div class="row" style="margin-top:6px;">
+        <div class="row" style="margin-top:8px;">
           <button type="button" class="ok btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DISETUJUI">Setujui</button>
           <button type="button" class="err btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DITOLAK">Tolak</button>
         </div>
@@ -765,14 +1178,14 @@ async function renderRiwayat() {
   const tunggu = queue.filter(x => !x.rejected), ditolak = queue.filter(x => x.rejected);
   if (tunggu.length) html += `<div class="banner"><strong>Antrean Offline (${tunggu.length}):</strong> Menunggu koneksi untuk dikirim.</div>`;
   ditolak.forEach(x => {
-    html += `<div class="banner" style="background:#fee2e2;border-color:#f87171;color:#991b1b;"><strong>Ditolak server:</strong> ${esc(x.rejected)}<br><small>${esc(x.payload.action)} · ${esc(new Date(x.createdAt).toLocaleString('id-ID'))}</small>
-      <button type="button" class="err btn-del-queue" style="margin-top:6px;" data-id="${esc(x.id)}">Hapus dari antrean</button></div>`;
+    html += `<div class="banner" style="background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.45);color:#fca5a5;"><strong>Ditolak server:</strong> ${esc(x.rejected)}<br><small>${esc(x.payload.action)} · ${esc(new Date(x.createdAt).toLocaleString('id-ID'))}</small>
+      <button type="button" class="err btn-del-queue" style="margin-top:8px;" data-id="${esc(x.id)}">Hapus dari antrean</button></div>`;
   });
   const d = state.dashboard;
   if (!d) { el.innerHTML = html + 'Belum ada data.'; return; }
   const addSection = (title, rows, statusKey, descFn) => {
     if (!rows || !rows.length) return;
-    html += `<h3 style="font-size:13px;margin:12px 0 4px;">${esc(title)}</h3>`;
+    html += `<h3 style="font-size:12px;margin:14px 0 6px;">${esc(title)}</h3>`;
     rows.slice(0, 8).forEach(r => {
       const st = String(r[statusKey] || 'TERCATAT');
       const cls = st.includes('SETUJU') || st === 'TERCATAT' ? 'ok' : (st.includes('TOLAK') ? 'err' : 'warn');
@@ -1123,7 +1536,6 @@ window.addEventListener('offline', () => {
   document.getElementById('netBadge').textContent = navigator.onLine ? 'Online' : 'Offline';
   await initDeviceId();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-
   const oldQ = localStorage.getItem('pk_offline_queue');
   if (oldQ) {
     try {
@@ -1132,13 +1544,11 @@ window.addEventListener('offline', () => {
       localStorage.removeItem('pk_offline_queue');
     } catch (e) {}
   }
-
   if (localStorage.getItem('pk_bio_id')) {
     document.getElementById('btnBioLogin').classList.remove('hidden');
     const bioEmail = localStorage.getItem('pk_bio_email');
     if (bioEmail) document.getElementById('logEmail').value = bioEmail;
   }
-
   const savedUser = localStorage.getItem('pk_user');
   if (savedUser) {
     try {
@@ -1155,7 +1565,6 @@ window.addEventListener('offline', () => {
       localStorage.removeItem('pk_user');
     }
   }
-
   if ('serviceWorker' in navigator) {
     let refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
