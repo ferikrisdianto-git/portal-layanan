@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portal-karyawan-v1.0.4'; // naikkan angka ini setiap rilis frontend
+const CACHE_NAME = 'portal-karyawan-v1.0.5'; // naikkan angka ini setiap rilis frontend
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
