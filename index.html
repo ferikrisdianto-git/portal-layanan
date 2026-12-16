@@ -220,6 +220,13 @@ button.err {
   box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
 }
 
+button.sm {
+  padding: 7px 10px;
+  font-size: 12px;
+  margin-top: 0;
+  border-radius: 8px;
+}
+
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -236,6 +243,55 @@ button:disabled {
 
 .hidden {
   display: none !important;
+}
+
+.rule-box {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #bae6fd;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.exp-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.exp-row input.exp-jenis { flex: 1.4; }
+.exp-row input.exp-jml { flex: 1; }
+.exp-row button.exp-del {
+  flex: 0 0 38px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.file-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.file-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Dropdown / Accordion untuk Tab Lainnya */
@@ -441,7 +497,7 @@ details.acc .acc-body {
   </div>
   <div style="display:flex;gap:6px;align-items:center;">
     <span id="netBadge" class="badge">Online</span>
-    <span class="badge" id="verBadge">v1.0.1</span>
+    <span class="badge" id="verBadge">v1.0.2</span>
   </div>
 </header>
 <div id="toast" class="toast hidden"></div>
@@ -474,8 +530,13 @@ details.acc .acc-body {
       </div>
       <div id="formDaftar" class="hidden">
         <h2>Pendaftaran Perangkat Pertama</h2>
-        <label>Nama Lengkap (sesuai data HRD)</label>
-        <input type="text" id="regNama" placeholder="Contoh: FERI KRISDIANTO">
+        <div class="rule-box">
+          <strong>Ketentuan Pendaftaran:</strong><br>
+          • Pengetikan nama boleh menggunakan <strong>huruf besar (kapital) maupun huruf kecil</strong> (sesuai nama di data HRD).<br>
+          • Isi 4 digit terakhir No. HP yang terdaftar di HRD &amp; buat kata sandi min. 6 karakter.
+        </div>
+        <label>Nama Lengkap (huruf besar/kecil bebas)</label>
+        <input type="text" id="regNama" placeholder="Contoh: Feri Krisdianto">
         <label>4 Digit Terakhir No. HP (sesuai data HRD)</label>
         <input type="tel" id="regHp4" inputmode="numeric" maxlength="4" placeholder="Contoh: 1234">
         <label>Email (bebas, gunakan email aktif Anda)</label>
@@ -507,18 +568,53 @@ details.acc .acc-body {
       <select id="dlDinas"></select>
       <label>Kendaraan Operasional</label>
       <select id="dlKendaraan"></select>
+
+      <label>Nama Pendamping Dinas (Maks. 2 Nama, Opsional)</label>
+      <div class="row">
+        <input type="text" id="dlPendamping1" placeholder="Pendamping Dinas 1">
+        <input type="text" id="dlPendamping2" placeholder="Pendamping Dinas 2">
+      </div>
+
+      <label>Nama Karyawan yang Mendampingi (Maks. 2 Nama, Opsional)</label>
+      <div class="row">
+        <input type="text" id="dlKarPendamping1" placeholder="Karyawan 1">
+        <input type="text" id="dlKarPendamping2" placeholder="Karyawan 2">
+      </div>
+
+      <label>Jumlah Operasional dari Bagian Keuangan (Rp)</label>
+      <input type="number" id="dlJmlOperasional" min="0" placeholder="0 (isi jika menerima dana operasional)">
+
+      <label>Jenis Pengeluaran &amp; Jumlahnya</label>
+      <div id="dlPengeluaranList"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+        <button type="button" class="sec sm" style="width:auto;" onclick="tambahBarisPengeluaran()">+ Tambah Pengeluaran</button>
+        <div style="font-size:12px;color:#38bdf8;font-weight:700;">Total: <span id="dlTotalPengeluaran">Rp 0</span></div>
+      </div>
+
       <label>Keterangan (Opsional)</label>
       <textarea id="dlKet" style="min-height:56px;" placeholder="Catatan singkat kondisi lapangan..."></textarea>
-      <label>Foto / PDF Bukti Lapangan (maks. 10 berkas, foto &lt; 24 jam)</label>
-      <input type="file" id="dlFoto" accept="image/*,.pdf" multiple onchange="infoBerkas(this,'dlFotoInfo')">
-      <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:5px;"></div>
+
+      <label>Foto / PDF Bukti Lapangan (Boleh &gt;1 berkas, maks. 10, foto &lt; 24 jam)</label>
+      <div class="row" style="margin-top:4px;">
+        <button type="button" class="sec sm" onclick="document.getElementById('dlCamInput').click()">📷 Ambil Foto Kamera</button>
+        <button type="button" class="sec sm" onclick="document.getElementById('dlFoto').click()">📁 Pilih File / Galeri (&gt;1)</button>
+      </div>
+      <input type="file" id="dlCamInput" accept="image/*" capture="environment" class="hidden" onchange="tambahBerkasDL(this)">
+      <input type="file" id="dlFoto" accept="image/*,.pdf" multiple class="hidden" onchange="tambahBerkasDL(this)">
+      <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:6px;"></div>
+
       <button class="ok" id="btnKirimDL" onclick="submitDinasLuar()">Kirim Laporan Dinas Luar</button>
     </div>
 
     <!-- TAB: REIMBURSE -->
     <div id="pane_reimburse" class="pane card hidden">
       <h2>Form Reimburse</h2>
-      <label>Pilih Riwayat Dinas Luar (Maks 24 jam)</label>
+      <div class="rule-box">
+        <strong>Aturan Pengisian Reimburse:</strong><br>
+        • Pengajuan reimburse <strong>hanya boleh dilakukan maksimal 2 × 24 jam (48 jam)</strong> dari tanggal/waktu laporan Dinas Luar.<br>
+        • Wajib melampirkan foto nota asli (maks. 10 foto).
+      </div>
+      <label>Pilih Riwayat Dinas Luar (Maks 2 × 24 jam)</label>
       <select id="rbDinasLuar"></select>
       <label>Keterangan Dinas Luar</label>
       <textarea id="rbKet" placeholder="Rincian keperluan dinas luar..."></textarea>
@@ -666,7 +762,7 @@ details.acc .acc-body {
 </nav>
 
 <script>
-const VERSI_APP = '1.0.1';
+const VERSI_APP = '1.0.2';
 const API_URL = 'https://script.google.com/macros/s/AKfycbwhHZ413KJ2bE6jQgdrY6TgaODcLi6TJGcpDjxq-vfTNr2Dlt3zVXbf7mJ52a1ANfEYIg/exec';
 
 let state = {
@@ -681,6 +777,79 @@ let state = {
   swWaiting: null,
   pendingApproval: null
 };
+
+let dlFilesBuffer = [];
+
+// ================= PENGELUARAN & BERKAS DINAS LUAR =================
+function tambahBarisPengeluaran(jenisVal, jumlahVal) {
+  const wrap = document.getElementById('dlPengeluaranList');
+  const div = document.createElement('div');
+  div.className = 'exp-row';
+  div.innerHTML = `
+    <input type="text" class="exp-jenis" placeholder="Jenis (mis. BBM, Tol, Parkir)" value="${esc(jenisVal || '')}">
+    <input type="number" class="exp-jml" min="0" placeholder="Rp" value="${jumlahVal ? esc(jumlahVal) : ''}" oninput="hitungTotalPengeluaran()">
+    <button type="button" class="err exp-del" onclick="hapusBarisPengeluaran(this)">×</button>
+  `;
+  wrap.appendChild(div);
+  hitungTotalPengeluaran();
+}
+
+function hapusBarisPengeluaran(btn) {
+  const wrap = document.getElementById('dlPengeluaranList');
+  btn.closest('.exp-row').remove();
+  if (!wrap.children.length) tambahBarisPengeluaran();
+  hitungTotalPengeluaran();
+}
+
+function hitungTotalPengeluaran() {
+  let total = 0;
+  document.querySelectorAll('#dlPengeluaranList .exp-jml').forEach(inp => {
+    const v = Number(inp.value);
+    if (isFinite(v) && v > 0) total += Math.round(v);
+  });
+  document.getElementById('dlTotalPengeluaran').textContent = 'Rp ' + total.toLocaleString('id-ID');
+}
+
+function ambilPengeluaranDL() {
+  const rows = [];
+  document.querySelectorAll('#dlPengeluaranList .exp-row').forEach(row => {
+    const jenis = row.querySelector('.exp-jenis').value.trim();
+    const jumlah = Math.round(Number(row.querySelector('.exp-jml').value) || 0);
+    if (jenis || jumlah > 0) rows.push({ jenis, jumlah });
+  });
+  return rows;
+}
+
+function tambahBerkasDL(inp) {
+  const baru = Array.from(inp.files || []);
+  for (const f of baru) {
+    if (dlFilesBuffer.length >= 10) {
+      showToast('Maksimal 10 berkas. Kelebihan diabaikan.');
+      break;
+    }
+    dlFilesBuffer.push(f);
+  }
+  inp.value = '';
+  renderBerkasDL();
+}
+
+function hapusBerkasDL(idx) {
+  dlFilesBuffer.splice(idx, 1);
+  renderBerkasDL();
+}
+
+function renderBerkasDL() {
+  const el = document.getElementById('dlFotoInfo');
+  if (!dlFilesBuffer.length) { el.innerHTML = ''; return; }
+  const mb = dlFilesBuffer.reduce((s, f) => s + f.size, 0) / 1048576;
+  el.innerHTML = `<div style="margin-bottom:4px;">${dlFilesBuffer.length} berkas dipilih (${mb.toFixed(1)} MB sebelum kompresi):</div>` +
+    dlFilesBuffer.map((f, i) => `
+      <div class="file-chip">
+        <span>${i + 1}. ${esc(f.name || 'Foto Kamera')}</span>
+        <button type="button" class="err sm" style="width:auto;padding:3px 8px;" onclick="hapusBerkasDL(${i})">Hapus</button>
+      </div>
+    `).join('');
+}
 
 // ================= INDEXEDDB =================
 const DB_NAME = 'portal_karyawan_db';
@@ -849,13 +1018,6 @@ function cekTotalUkuran(arr) {
   if (arr.reduce((s, x) => s + String(x).length, 0) > 13000000) {
     throw new Error('Total ukuran berkas terlalu besar (maks ±9 MB). Kurangi jumlah/ukuran berkas.');
   }
-}
-
-function infoBerkas(inp, targetId) {
-  const n = inp.files.length, mb = Array.from(inp.files).reduce((s, f) => s + f.size, 0) / 1048576;
-  document.getElementById(targetId).textContent = n
-    ? n + ' berkas dipilih (' + mb.toFixed(1) + ' MB sebelum kompresi)' + (n > 10 ? ' — MAKS 10, kelebihan diabaikan' : '')
-    : '';
 }
 
 let toastTimer = null;
@@ -1234,11 +1396,25 @@ async function submitDinasLuar() {
   const namaRuas = document.getElementById('dlRuas').value.trim();
   const dinasTerkait = document.getElementById('dlDinas').value;
   const kendaraan = document.getElementById('dlKendaraan').value;
-  const inp = document.getElementById('dlFoto');
-  const files = Array.from(inp.files).slice(0, 10);
+  const pendampingDinas = [
+    document.getElementById('dlPendamping1').value.trim(),
+    document.getElementById('dlPendamping2').value.trim()
+  ].filter(Boolean);
+  const karyawanPendamping = [
+    document.getElementById('dlKarPendamping1').value.trim(),
+    document.getElementById('dlKarPendamping2').value.trim()
+  ].filter(Boolean);
+  const jmlOperasional = Math.max(0, Math.round(Number(document.getElementById('dlJmlOperasional').value) || 0));
+  const pengeluaran = ambilPengeluaranDL();
+  const files = dlFilesBuffer.slice(0, 10);
+
   if (!jenisLaporan || !dinasTerkait || !kendaraan) return showToast('Data pilihan belum termuat. Tunggu sebentar atau muat ulang.');
   if (namaRuas.length < 3) return showToast('Nama Ruas minimal 3 karakter.');
+  for (const p of pengeluaran) {
+    if (!p.jenis) return showToast('Jenis pengeluaran wajib diisi jika jumlah diisi.');
+  }
   if (!files.length) return showToast('Minimal 1 foto/berkas bukti lapangan wajib diisi.');
+
   const btn = document.getElementById('btnKirimDL');
   btn.disabled = true;
   state.busy = true;
@@ -1267,13 +1443,24 @@ async function submitDinasLuar() {
       lat: g.lat, lng: g.lng, akurasi: Math.round(g.acc), gpsEpoch: g.ts,
       dinasTerkait,
       kendaraan,
+      pendampingDinas,
+      karyawanPendamping,
+      jmlOperasional,
+      pengeluaran,
       fotos
     });
     if (ok) {
       document.getElementById('dlRuas').value = '';
       document.getElementById('dlKet').value = '';
-      inp.value = '';
-      document.getElementById('dlFotoInfo').textContent = '';
+      document.getElementById('dlPendamping1').value = '';
+      document.getElementById('dlPendamping2').value = '';
+      document.getElementById('dlKarPendamping1').value = '';
+      document.getElementById('dlKarPendamping2').value = '';
+      document.getElementById('dlJmlOperasional').value = '';
+      document.getElementById('dlPengeluaranList').innerHTML = '';
+      tambahBarisPengeluaran();
+      dlFilesBuffer = [];
+      renderBerkasDL();
       syncAll(true);
     }
   } catch (e) {
@@ -1532,6 +1719,7 @@ window.addEventListener('offline', () => {
 });
 
 (async function bootstrap() {
+  tambahBarisPengeluaran();
   document.getElementById('verBadge').textContent = 'v' + VERSI_APP;
   document.getElementById('netBadge').textContent = navigator.onLine ? 'Online' : 'Offline';
   await initDeviceId();
