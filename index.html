@@ -28,11 +28,13 @@
   --input-border: rgba(148, 163, 184, 0.22);
 }
 
+
 * {
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
+
 
 body {
   margin: 0;
@@ -46,6 +48,7 @@ body {
   padding-bottom: 92px;
   min-height: 100vh;
 }
+
 
 header {
   background: var(--primary);
@@ -63,6 +66,7 @@ header {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
+
 header h1 {
   margin: 0;
   font-size: 16px;
@@ -73,11 +77,13 @@ header h1 {
   -webkit-text-fill-color: transparent;
 }
 
+
 #hdrUser {
   font-size: 11px;
   color: var(--muted);
   margin-top: 2px;
 }
+
 
 .badge {
   font-size: 11px;
@@ -90,11 +96,13 @@ header h1 {
   letter-spacing: 0.2px;
 }
 
+
 .container {
   max-width: 540px;
   margin: 16px auto;
   padding: 0 14px;
 }
+
 
 .card {
   background: var(--card);
@@ -107,6 +115,7 @@ header h1 {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+
 h2 {
   margin: 0 0 14px;
   font-size: 16px;
@@ -115,11 +124,13 @@ h2 {
   letter-spacing: 0.2px;
 }
 
+
 h3 {
   color: #38bdf8;
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
+
 
 label {
   display: block;
@@ -128,6 +139,7 @@ label {
   color: var(--muted);
   margin: 12px 0 5px;
 }
+
 
 input, select, textarea {
   width: 100%;
@@ -141,14 +153,17 @@ input, select, textarea {
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
+
 select option {
   background: #0f172a;
   color: #f1f5f9;
 }
 
+
 input::placeholder, textarea::placeholder {
   color: #475569;
 }
+
 
 input:focus, select:focus, textarea:focus {
   outline: none;
@@ -157,16 +172,19 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
 }
 
+
 input[readonly] {
   color: #7dd3fc;
   background: rgba(15, 23, 42, 0.5);
 }
+
 
 input[type="file"] {
   padding: 8px 10px;
   font-size: 12px;
   color: var(--muted);
 }
+
 
 input[type="file"]::file-selector-button {
   background: rgba(56, 189, 248, 0.15);
@@ -179,10 +197,12 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
+
 textarea {
   min-height: 80px;
   resize: vertical;
 }
+
 
 button {
   width: 100%;
@@ -199,9 +219,11 @@ button {
   transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
 }
 
+
 button:active:not(:disabled) {
   transform: scale(0.985);
 }
+
 
 button.sec {
   background: rgba(30, 41, 59, 0.85);
@@ -210,15 +232,18 @@ button.sec {
   box-shadow: none;
 }
 
+
 button.ok {
   background: linear-gradient(135deg, #10b981, #059669);
   box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
 }
 
+
 button.err {
   background: linear-gradient(135deg, #ef4444, #dc2626);
   box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
 }
+
 
 button.sm {
   padding: 7px 10px;
@@ -227,23 +252,28 @@ button.sm {
   border-radius: 8px;
 }
 
+
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
 
 .row {
   display: flex;
   gap: 8px;
 }
 
+
 .row > * {
   flex: 1;
 }
 
+
 .hidden {
   display: none !important;
 }
+
 
 .rule-box {
   background: rgba(56, 189, 248, 0.1);
@@ -256,12 +286,14 @@ button:disabled {
   margin-bottom: 12px;
 }
 
+
 .exp-row {
   display: flex;
   gap: 6px;
   align-items: center;
   margin-bottom: 8px;
 }
+
 
 .exp-row input.exp-jenis { flex: 1.4; }
 .exp-row input.exp-jml { flex: 1; }
@@ -273,6 +305,7 @@ button:disabled {
   font-size: 16px;
   line-height: 1;
 }
+
 
 .file-chip {
   display: flex;
@@ -288,17 +321,20 @@ button:disabled {
   color: #cbd5e1;
 }
 
+
 .file-chip span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+
 /* Dropdown / Accordion untuk Tab Lainnya */
 details.acc {
   padding: 0;
   overflow: hidden;
 }
+
 
 details.acc > summary {
   list-style: none;
@@ -313,9 +349,11 @@ details.acc > summary {
   user-select: none;
 }
 
+
 details.acc > summary::-webkit-details-marker {
   display: none;
 }
+
 
 details.acc > summary::after {
   content: "";
@@ -328,18 +366,22 @@ details.acc > summary::after {
   margin-left: 10px;
 }
 
+
 details.acc[open] > summary {
   border-bottom: 1px solid rgba(56, 189, 248, 0.14);
   background: rgba(56, 189, 248, 0.05);
 }
 
+
 details.acc[open] > summary::after {
   transform: rotate(-135deg);
 }
 
+
 details.acc .acc-body {
   padding: 4px 18px 18px;
 }
+
 
 /* Floating Dock Bottom Navigation */
 .tabs {
@@ -361,6 +403,7 @@ details.acc .acc-body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
 }
 
+
 .tab-btn {
   flex: 1;
   min-width: 58px;
@@ -380,6 +423,7 @@ details.acc .acc-body {
   transition: color 0.2s, background 0.2s;
 }
 
+
 .tab-btn svg {
   width: 19px;
   height: 19px;
@@ -390,12 +434,14 @@ details.acc .acc-body {
   stroke-linejoin: round;
 }
 
+
 .tab-btn.active {
   color: #38bdf8;
   background: rgba(56, 189, 248, 0.14);
   box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
   font-weight: 700;
 }
+
 
 .toast {
   position: fixed;
@@ -415,6 +461,7 @@ details.acc .acc-body {
   text-align: center;
 }
 
+
 .banner {
   background: rgba(245, 158, 11, 0.14);
   border: 1px solid rgba(245, 158, 11, 0.45);
@@ -425,6 +472,7 @@ details.acc .acc-body {
   margin-bottom: 12px;
 }
 
+
 .item {
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   padding: 11px 0;
@@ -432,9 +480,11 @@ details.acc .acc-body {
   line-height: 1.45;
 }
 
+
 .item:last-child {
   border-bottom: none;
 }
+
 
 .pill {
   display: inline-block;
@@ -448,11 +498,13 @@ details.acc .acc-body {
   letter-spacing: 0.2px;
 }
 
+
 .pill.ok {
   background: rgba(16, 185, 129, 0.18);
   border: 1px solid rgba(16, 185, 129, 0.4);
   color: #34d399;
 }
+
 
 .pill.err {
   background: rgba(239, 68, 68, 0.18);
@@ -460,11 +512,13 @@ details.acc .acc-body {
   color: #f87171;
 }
 
+
 .pill.warn {
   background: rgba(245, 158, 11, 0.18);
   border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fbbf24;
 }
+
 
 .modal-bg {
   position: fixed;
@@ -477,6 +531,7 @@ details.acc .acc-body {
   padding: 16px;
   z-index: 100;
 }
+
 
 .modal-box {
   background: #0f172a;
@@ -511,6 +566,7 @@ details.acc .acc-body {
     <button onclick="applySwUpdate()" style="margin-top:8px;">Muat Ulang &amp; Perbarui</button>
   </div>
   <div id="queueBanner" class="banner hidden"></div>
+
 
   <!-- AUTH VIEW -->
   <div id="authView">
@@ -548,6 +604,7 @@ details.acc .acc-body {
     </div>
   </div>
 
+
   <!-- MAIN APP VIEW -->
   <div id="appView" class="hidden">
     <!-- TAB: DINAS LUAR -->
@@ -569,11 +626,13 @@ details.acc .acc-body {
       <label>Kendaraan Operasional</label>
       <select id="dlKendaraan"></select>
 
+
       <label>Nama Pendamping Dinas (Maks. 2 Nama, Opsional)</label>
       <div class="row">
         <input type="text" id="dlPendamping1" placeholder="Pendamping Dinas 1">
         <input type="text" id="dlPendamping2" placeholder="Pendamping Dinas 2">
       </div>
+
 
       <label>Nama Karyawan yang Mendampingi (Maks. 2 Nama, Opsional)</label>
       <div class="row">
@@ -581,8 +640,10 @@ details.acc .acc-body {
         <input type="text" id="dlKarPendamping2" placeholder="Karyawan 2">
       </div>
 
+
       <label>Jumlah Operasional dari Bagian Keuangan (Rp)</label>
       <input type="number" id="dlJmlOperasional" min="0" placeholder="0 (isi jika menerima dana operasional)">
+
 
       <label>Jenis Pengeluaran &amp; Jumlahnya</label>
       <div id="dlPengeluaranList"></div>
@@ -591,8 +652,10 @@ details.acc .acc-body {
         <div style="font-size:12px;color:#38bdf8;font-weight:700;">Total: <span id="dlTotalPengeluaran">Rp 0</span></div>
       </div>
 
+
       <label>Keterangan (Opsional)</label>
       <textarea id="dlKet" style="min-height:56px;" placeholder="Catatan singkat kondisi lapangan..."></textarea>
+
 
       <label>Foto / PDF Bukti Lapangan (Boleh &gt;1 berkas, maks. 10, foto &lt; 24 jam)</label>
       <div class="row" style="margin-top:4px;">
@@ -603,8 +666,10 @@ details.acc .acc-body {
       <input type="file" id="dlFoto" accept="image/*,.pdf" multiple class="hidden" onchange="tambahBerkasDL(this)">
       <div id="dlFotoInfo" style="font-size:11px;color:var(--muted);margin-top:6px;"></div>
 
+
       <button class="ok" id="btnKirimDL" onclick="submitDinasLuar()">Kirim Laporan Dinas Luar</button>
     </div>
+
 
     <!-- TAB: REIMBURSE -->
     <div id="pane_reimburse" class="pane card hidden">
@@ -612,26 +677,38 @@ details.acc .acc-body {
       <div class="rule-box">
         <strong>Aturan Pengisian Reimburse:</strong><br>
         • Pengajuan reimburse <strong>hanya boleh dilakukan maksimal 2 × 24 jam (48 jam)</strong> dari tanggal/waktu laporan Dinas Luar.<br>
-        • Wajib melampirkan foto nota asli (maks. 10 foto).
-        • Form ijin hanya bisa diisi 1 hari sebelum tanggal ijin.
-        • Form Cuti hanya bisa diisi 2 minggu sebelum tanggal cuti.
+        • Wajib melampirkan foto nota asli (maks. 10 foto).<br>
+        • Rincian pengeluaran otomatis ditarik dari Dinas Luar terkait (dapat ditambah/ubah jika ada nota susulan).
       </div>
       <label>Pilih Riwayat Dinas Luar (Maks 2 × 24 jam)</label>
-      <select id="rbDinasLuar"></select>
+      <select id="rbDinasLuar" onchange="onPilihDinasLuarReimburse()"></select>
+      <div id="rbRingkasanDL" class="rule-box hidden" style="margin-top:8px;"></div>
+      <label>Rincian Pengeluaran (BBM, Makan, Minum/Snack, Tol, dll.)</label>
+      <div id="rbPengeluaranList"></div>
+      <div class="row" style="align-items:center;justify-content:space-between;margin-top:4px;margin-bottom:8px;">
+        <button type="button" class="sec sm" style="width:auto;" onclick="tambahBarisPengeluaranRB()">+ Tambah Rincian</button>
+        <div style="font-size:12px;color:#38bdf8;font-weight:700;">Total Biaya: <span id="rbTotalPengeluaran">Rp 0</span></div>
+      </div>
+      <label>Metode Pembayaran</label>
+      <select id="rbMetode">
+        <option value="Transfer">Transfer</option>
+        <option value="Cash">Cash</option>
+      </select>
       <label>Keterangan Dinas Luar</label>
       <textarea id="rbKet" placeholder="Rincian keperluan dinas luar..."></textarea>
-      <label>Total Nominal (Rp)</label>
+      <label>Nominal Klaim Reimburse (Rp) — Otomatis: Total Biaya - Uang Operasional</label>
       <input type="number" id="rbNominal" placeholder="50000">
       <label>Foto Nota (Maks. 10 foto)</label>
       <input type="file" id="rbFotos" accept="image/*" multiple>
       <button id="btnKirimRB" class="ok" onclick="submitReimburse()">Ajukan Reimburse</button>
     </div>
 
+
     <!-- TAB: CUTI & IZIN -->
     <div id="pane_cuti" class="pane card hidden">
       <h2>Pengajuan Cuti &amp; Izin/Sakit</h2>
       <div style="font-size:12px;margin-bottom:4px;">Sisa Jatah Cuti Anda: <strong id="lblSisaCuti" style="color:#38bdf8;">-</strong> hari</div>
-      <div id="lblAturanCuti" style="font-size:11px;color:var(--muted);margin-bottom:8px;">Cuti minimal H-14 sebelum tanggal cuti &amp; maksimal 21 hari sebelum tanggal resign.</div>
+      <div id="lblAturanCuti" style="font-size:11px;color:var(--muted);margin-bottom:8px;">• Cuti minimal H-14 sebelum tanggal cuti &amp; maksimal 21 hari sebelum tanggal resign.<br>• Izin diajukan mulai hari ini atau sesudahnya; Sakit dapat diajukan mundur maksimal 14 hari.</div>
       <label>Jenis Pengajuan</label>
       <select id="ciJenis" onchange="toggleLampiranIzin()">
         <option value="CUTI">Cuti Tahunan (Atasan → Manager HRD)</option>
@@ -651,6 +728,7 @@ details.acc .acc-body {
       <button id="btnKirimCI" class="ok" onclick="submitCutiIzin()">Kirim Pengajuan</button>
     </div>
 
+
     <!-- TAB: LAYANAN LAIN (DROPDOWN ACCORDION) -->
     <div id="pane_lain" class="pane hidden">
       <details class="card acc">
@@ -663,6 +741,7 @@ details.acc .acc-body {
           <button id="btnKirimRS" class="err" onclick="submitResign()">Kirim Pengajuan Resign</button>
         </div>
       </details>
+
 
       <details class="card acc">
         <summary>Saran &amp; Masukan</summary>
@@ -679,6 +758,7 @@ details.acc .acc-body {
         </div>
       </details>
 
+
       <details class="card acc">
         <summary>Form Aduan</summary>
         <div class="acc-body">
@@ -693,6 +773,7 @@ details.acc .acc-body {
         </div>
       </details>
 
+
       <details class="card acc" open>
         <summary>Pengaturan Akun &amp; Perangkat</summary>
         <div class="acc-body">
@@ -705,6 +786,7 @@ details.acc .acc-body {
       </details>
     </div>
 
+
     <!-- TAB: RIWAYAT -->
     <div id="pane_riwayat" class="pane card hidden">
       <div class="row" style="align-items:center;margin-bottom:10px;">
@@ -714,6 +796,7 @@ details.acc .acc-body {
       <div id="riwayatList">Memuat data...</div>
     </div>
 
+
     <!-- TAB: PANEL APPROVAL -->
     <div id="pane_approval" class="pane card hidden">
       <h2>Panel Validasi / Approval</h2>
@@ -721,6 +804,7 @@ details.acc .acc-body {
     </div>
   </div>
 </div>
+
 
 <!-- MODAL APPROVAL -->
 <div id="approvalModal" class="modal-bg hidden">
@@ -734,6 +818,29 @@ details.acc .acc-body {
     </div>
   </div>
 </div>
+
+
+    <!-- TAB: DIVISI KEUANGAN -->
+    <div id="pane_keuangan" class="pane card hidden">
+      <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h2 style="margin:0;">Pelacakan Keuangan Karyawan</h2>
+        <button class="sec sm" style="width:auto;" onclick="syncAll(true)">Segarkan</button>
+      </div>
+      <div id="keuSummary" class="rule-box" style="margin-bottom:10px;">Memuat ringkasan...</div>
+      <div class="row" style="gap:6px;margin-bottom:8px;">
+        <select id="keuFilterStatus" onchange="renderKeuangan()" style="flex:1;">
+          <option value="ALL">Semua Status</option>
+          <option value="SIAP_CAIR">Siap Cair (Disetujui, Menunggu Keuangan)</option>
+          <option value="MENUNGGU_APPROVAL">Menunggu Approval Atasan</option>
+          <option value="SISA_OPERASIONAL">Ada Sisa Uang Operasional</option>
+          <option value="BELUM_REIMBURSE">Kurang Bayar (Belum Ajukan Reimburse)</option>
+          <option value="SUDAH_DICAIRKAN">Sudah Dicairkan / Selesai</option>
+        </select>
+        <input type="text" id="keuSearch" placeholder="Cari nama / ID..." oninput="renderKeuangan()" style="flex:1;">
+      </div>
+      <div id="keuanganList">Memuat data keuangan...</div>
+    </div>
+
 
 <!-- BOTTOM NAVIGATION -->
 <nav id="bottomTabs" class="tabs hidden">
@@ -761,11 +868,17 @@ details.acc .acc-body {
     <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     <span>Approval</span>
   </button>
+  <button id="btnTabKeuangan" class="tab-btn hidden" onclick="openTab('keuangan', this)">
+    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span>Keuangan</span>
+  </button>
 </nav>
 
+
 <script>
-const VERSI_APP = '1.0.2';
+const VERSI_APP = '1.0.3';
 const API_URL = 'https://script.google.com/macros/s/AKfycbwhHZ413KJ2bE6jQgdrY6TgaODcLi6TJGcpDjxq-vfTNr2Dlt3zVXbf7mJ52a1ANfEYIg/exec';
+
 
 let state = {
   user: null,
@@ -780,7 +893,9 @@ let state = {
   pendingApproval: null
 };
 
+
 let dlFilesBuffer = [];
+
 
 // ================= PENGELUARAN & BERKAS DINAS LUAR =================
 function tambahBarisPengeluaran(jenisVal, jumlahVal) {
@@ -796,12 +911,14 @@ function tambahBarisPengeluaran(jenisVal, jumlahVal) {
   hitungTotalPengeluaran();
 }
 
+
 function hapusBarisPengeluaran(btn) {
   const wrap = document.getElementById('dlPengeluaranList');
   btn.closest('.exp-row').remove();
   if (!wrap.children.length) tambahBarisPengeluaran();
   hitungTotalPengeluaran();
 }
+
 
 function hitungTotalPengeluaran() {
   let total = 0;
@@ -812,6 +929,7 @@ function hitungTotalPengeluaran() {
   document.getElementById('dlTotalPengeluaran').textContent = 'Rp ' + total.toLocaleString('id-ID');
 }
 
+
 function ambilPengeluaranDL() {
   const rows = [];
   document.querySelectorAll('#dlPengeluaranList .exp-row').forEach(row => {
@@ -821,6 +939,7 @@ function ambilPengeluaranDL() {
   });
   return rows;
 }
+
 
 function tambahBerkasDL(inp) {
   const baru = Array.from(inp.files || []);
@@ -835,16 +954,18 @@ function tambahBerkasDL(inp) {
   renderBerkasDL();
 }
 
+
 function hapusBerkasDL(idx) {
   dlFilesBuffer.splice(idx, 1);
   renderBerkasDL();
 }
 
+
 function renderBerkasDL() {
   const el = document.getElementById('dlFotoInfo');
   if (!dlFilesBuffer.length) { el.innerHTML = ''; return; }
   const mb = dlFilesBuffer.reduce((s, f) => s + f.size, 0) / 1048576;
-  el.innerHTML = `<div style="margin-bottom:4px;">${dlFilesBuffer.length} berkas dipilih (${mb.toFixed(1)} MB sebelum kompresi):</div>` +
+  el.innerHTML = `<div style="margin-bottom:4px;">{mb.toFixed(1)} MB sebelum kompresi):</div>` +
     dlFilesBuffer.map((f, i) => `
       <div class="file-chip">
         <span>${i + 1}. ${esc(f.name || 'Foto Kamera')}</span>
@@ -853,8 +974,10 @@ function renderBerkasDL() {
     `).join('');
 }
 
+
 // ================= INDEXEDDB =================
 const DB_NAME = 'portal_karyawan_db';
+
 
 function openDB() {
   return new Promise((res, rej) => {
@@ -869,6 +992,7 @@ function openDB() {
   });
 }
 
+
 async function idbGet(store, key) {
   const db = await openDB();
   return new Promise((res, rej) => {
@@ -878,6 +1002,7 @@ async function idbGet(store, key) {
     r.onerror = () => rej(r.error);
   });
 }
+
 
 async function idbPut(store, val, key) {
   const db = await openDB();
@@ -890,6 +1015,7 @@ async function idbPut(store, val, key) {
   });
 }
 
+
 async function idbDelete(store, key) {
   const db = await openDB();
   return new Promise((res, rej) => {
@@ -899,6 +1025,7 @@ async function idbDelete(store, key) {
     tx.onerror = () => rej(tx.error);
   });
 }
+
 
 async function initDeviceId() {
   let lsId = localStorage.getItem('pk_device_id');
@@ -912,6 +1039,7 @@ async function initDeviceId() {
   try { await idbPut('kv', id, 'device_id'); } catch (e) {}
   state.deviceId = id;
 }
+
 
 // ================= WEBAUTHN (SIDIK JARI) =================
 async function registerBiometric() {
@@ -947,6 +1075,7 @@ async function registerBiometric() {
   }
 }
 
+
 async function doBiometricLogin() {
   const credId = localStorage.getItem('pk_bio_id');
   const savedEmail = localStorage.getItem('pk_bio_email') || '';
@@ -978,6 +1107,7 @@ async function doBiometricLogin() {
   }
 }
 
+
 // ================= API & KOMUNIKASI =================
 async function apiCall(payload) {
   payload.versi = VERSI_APP;
@@ -1002,6 +1132,7 @@ async function apiCall(payload) {
   }
 }
 
+
 function esc(s) {
   return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({
     '&': '&amp;',
@@ -1012,15 +1143,18 @@ function esc(s) {
   }[c]));
 }
 
+
 function tglLokal(d) {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
+
 
 function cekTotalUkuran(arr) {
   if (arr.reduce((s, x) => s + String(x).length, 0) > 13000000) {
     throw new Error('Total ukuran berkas terlalu besar (maks ±9 MB). Kurangi jumlah/ukuran berkas.');
   }
 }
+
 
 let toastTimer = null;
 function showToast(msg) {
@@ -1031,6 +1165,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
 }
 
+
 // ================= AUTH FLOW =================
 function switchAuth(mode) {
   document.getElementById('formLogin').classList.toggle('hidden', mode !== 'login');
@@ -1038,6 +1173,7 @@ function switchAuth(mode) {
   document.getElementById('btnTabLogin').classList.toggle('sec', mode !== 'login');
   document.getElementById('btnTabDaftar').classList.toggle('sec', mode !== 'daftar');
 }
+
 
 async function doDaftar() {
   const btn = document.getElementById('btnDaftar');
@@ -1058,6 +1194,7 @@ async function doDaftar() {
   }
 }
 
+
 async function doLogin() {
   const btn = document.getElementById('btnLogin');
   btn.disabled = true;
@@ -1074,6 +1211,7 @@ async function doLogin() {
     btn.disabled = false;
   }
 }
+
 
 async function doTambahEmail() {
   const btn = document.getElementById('btnTambahEmail');
@@ -1092,6 +1230,7 @@ async function doTambahEmail() {
   }
 }
 
+
 function aturBatasTanggal(user) {
   const bypass = !!(user && user.isSuperAdmin);
   const rsEl = document.getElementById('rsTanggal');
@@ -1102,10 +1241,11 @@ function aturBatasTanggal(user) {
     const minResign = new Date();
     minResign.setDate(minResign.getDate() + 21);
     rsEl.min = tglLokal(minResign);
-    document.getElementById('lblAturanCuti').textContent = 'Cuti minimal H-14 sebelum tanggal cuti & maksimal 21 hari sebelum tanggal resign.';
+    document.getElementById('lblAturanCuti').innerHTML = '• Cuti minimal H-14 sebelum tanggal cuti &amp; maksimal 21 hari sebelum tanggal resign.<br>• Izin diajukan mulai hari ini atau sesudahnya; Sakit dapat diajukan mundur maksimal 14 hari.';
   }
   toggleLampiranIzin();
 }
+
 
 function onLoginSuccess(user) {
   state.user = user;
@@ -1115,11 +1255,13 @@ function onLoginSuccess(user) {
   document.getElementById('bottomTabs').classList.remove('hidden');
   document.getElementById('hdrUser').textContent = user.nama + ' — ' + (user.roleLabel && user.role !== 'STAF' ? user.roleLabel : (user.jabatan || user.divisi));
   document.getElementById('btnTabApproval').classList.toggle('hidden', !user.isApprover);
+  document.getElementById('btnTabKeuangan').classList.toggle('hidden', !user.isDivisiKeuangan);
   aturBatasTanggal(user);
   bacaGPS(false);
   syncAll(true);
   schedulePoll();
 }
+
 
 async function doLogout() {
   try {
@@ -1132,6 +1274,7 @@ async function doLogout() {
   state.dashboard = null;
   location.reload();
 }
+
 
 // ================= GPS, KOMPRESI FOTO, & VALIDASI WAKTU FOTO =================
 function bacaGPS(force) {
@@ -1156,6 +1299,7 @@ function bacaGPS(force) {
   }, { enableHighAccuracy: true, timeout: 12000, maximumAge: force ? 0 : 60000 });
 }
 
+
 function readFileAsDataUrl(file) {
   return new Promise((res, rej) => {
     const reader = new FileReader();
@@ -1164,6 +1308,7 @@ function readFileAsDataUrl(file) {
     reader.readAsDataURL(file);
   });
 }
+
 
 function compressImageFile(file, check24h) {
   return new Promise((res, rej) => {
@@ -1194,9 +1339,11 @@ function compressImageFile(file, check24h) {
   });
 }
 
+
 // ================= ANTREAN OFFLINE & SYNC =================
 const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('pk_sync') : null;
 if (bc) bc.onmessage = () => renderRiwayat();
+
 
 async function enqueueAndSend(payload) {
   payload.idPengajuan = payload.idPengajuan || ('PK-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
@@ -1215,6 +1362,7 @@ async function enqueueAndSend(payload) {
   return true;
 }
 
+
 async function processQueue() {
   if (state.queueRunning || !navigator.onLine || !state.user) return;
   state.queueRunning = true;
@@ -1228,6 +1376,7 @@ async function processQueue() {
         const res = await apiCall(item.payload);
         if (res.network) break;
         if (res.ok || res.duplicate) {
+          state.lastResponse = res;
           await idbDelete('queue', item.id);
           showToast(res.message || 'Data berhasil disinkronkan.');
         } else if (res.permanent) {
@@ -1254,6 +1403,7 @@ async function processQueue() {
   }
 }
 
+
 async function syncAll(forceFull) {
   if (!state.user) return;
   await processQueue();
@@ -1275,6 +1425,7 @@ async function syncAll(forceFull) {
       state.user = res.user;
       localStorage.setItem('pk_user', JSON.stringify(res.user));
       document.getElementById('btnTabApproval').classList.toggle('hidden', !res.user.isApprover);
+      document.getElementById('btnTabKeuangan').classList.toggle('hidden', !res.user.isDivisiKeuangan);
       aturBatasTanggal(res.user);
     }
     document.getElementById('lblSisaCuti').textContent = res.sisaCuti;
@@ -1290,6 +1441,7 @@ async function syncAll(forceFull) {
   }
 }
 
+
 function schedulePoll() {
   const jitter = Math.floor(Math.random() * 30000);
   setTimeout(() => {
@@ -1298,42 +1450,47 @@ function schedulePoll() {
   }, state.pollMs + jitter);
 }
 
+
 function populateUI(d) {
   const keep = ['dlJenis', 'dlDinas', 'dlKendaraan', 'rbDinasLuar'].map(id => [id, document.getElementById(id).value]);
   document.getElementById('listRuas').innerHTML = (d.dropdowns.ruasList || []).map(r => `<option value="${esc(r)}">`).join('');
-  document.getElementById('dlJenis').innerHTML = (d.dropdowns.jenisList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
-  document.getElementById('dlDinas').innerHTML = (d.dropdowns.dinasList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
-  document.getElementById('dlKendaraan').innerHTML = (d.dropdowns.kendaraanList || []).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('dlJenis').innerHTML = (d.dropdowns.jenisList || []).map(x => `<option value="{esc(x)}</option>`).join('');
+  document.getElementById('dlDinas').innerHTML = (d.dropdowns.dinasList || []).map(x => `<option value="{esc(x)}</option>`).join('');
+  document.getElementById('dlKendaraan').innerHTML = (d.dropdowns.kendaraanList || []).map(x => `<option value="{esc(x)}</option>`).join('');
   const dl24 = d.riwayat.dinasLuar24Jam || d.riwayat.dinasLuar || [];
   document.getElementById('rbDinasLuar').innerHTML = dl24.length
-    ? dl24.map(r => `<option value="${esc(r.ID_PENGAJUAN)}">${esc(r.WAKTU_CLIENT)} - ${esc(r.NAMA_RUAS)} (${esc(r.KECAMATAN)})</option>`).join('')
+    ? dl24.map(r => `<option value="{esc(r.WAKTU_CLIENT)} - {esc(r.KECAMATAN)})</option>`).join('')
     : '<option value="">Belum ada riwayat Dinas Luar</option>';
   keep.forEach(([id, v]) => {
     const el = document.getElementById(id);
     if (v && Array.from(el.options).some(o => o.value === v)) el.value = v;
   });
+  onPilihDinasLuarReimburse();
+  renderKeuangan();
   const appEl = document.getElementById('approvalList');
   if (!d.approvalList || !d.approvalList.length) {
     appEl.innerHTML = 'Tidak ada pengajuan menunggu validasi.';
   } else {
     appEl.innerHTML = d.approvalList.map(a => `
       <div class="item">
-        <strong>[${esc(a.tipe)}] ${esc(a.NAMA)}</strong> (${esc(a.DIVISI)})
+        <strong>[${esc(a.tipe)}] {esc(a.DIVISI)})
         <span class="pill warn">${a.tahap === 'ATASAN' ? 'Tahap Atasan' : 'Tahap ' + esc(a.tahap)}</span><br>
         <small>${esc(a.TGL_MULAI || a.TGL_EFEKTIF || '')} ${a.TGL_SELESAI ? 's/d ' + esc(a.TGL_SELESAI) : ''} — ${esc(a.ALASAN)}</small>
         <div class="row" style="margin-top:8px;">
-          <button type="button" class="ok btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DISETUJUI">Setujui</button>
-          <button type="button" class="err btn-app-action" style="margin:0;" data-tipe="${esc(a.tipe)}" data-id="${esc(a.ID_PENGAJUAN)}" data-putusan="DITOLAK">Tolak</button>
+          <button type="button" class="ok btn-app-action" style="margin:0;" data-tipe="{esc(a.ID_PENGAJUAN)}" data-putusan="DISETUJUI">Setujui</button>
+          <button type="button" class="err btn-app-action" style="margin:0;" data-tipe="{esc(a.ID_PENGAJUAN)}" data-putusan="DITOLAK">Tolak</button>
         </div>
       </div>
     `).join('');
   }
 }
 
+
 async function hapusAntrean(id) {
   await idbDelete('queue', id);
   renderRiwayat();
 }
+
 
 async function renderRiwayat() {
   const el = document.getElementById('riwayatList');
@@ -1342,7 +1499,7 @@ async function renderRiwayat() {
   const tunggu = queue.filter(x => !x.rejected), ditolak = queue.filter(x => x.rejected);
   if (tunggu.length) html += `<div class="banner"><strong>Antrean Offline (${tunggu.length}):</strong> Menunggu koneksi untuk dikirim.</div>`;
   ditolak.forEach(x => {
-    html += `<div class="banner" style="background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.45);color:#fca5a5;"><strong>Ditolak server:</strong> ${esc(x.rejected)}<br><small>${esc(x.payload.action)} · ${esc(new Date(x.createdAt).toLocaleString('id-ID'))}</small>
+    html += `<div class="banner" style="background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.45);color:#fca5a5;"><strong>Ditolak server:</strong> {esc(x.payload.action)} · ${esc(new Date(x.createdAt).toLocaleString('id-ID'))}</small>
       <button type="button" class="err btn-del-queue" style="margin-top:8px;" data-id="${esc(x.id)}">Hapus dari antrean</button></div>`;
   });
   const d = state.dashboard;
@@ -1353,16 +1510,17 @@ async function renderRiwayat() {
     rows.slice(0, 8).forEach(r => {
       const st = String(r[statusKey] || 'TERCATAT');
       const cls = st.includes('SETUJU') || st === 'TERCATAT' ? 'ok' : (st.includes('TOLAK') ? 'err' : 'warn');
-      html += `<div class="item"><span class="pill ${cls}">${esc(st)}</span> ${descFn(r)}</div>`;
+      html += `<div class="item"><span class="pill {esc(st)}</span> ${descFn(r)}</div>`;
     });
   };
-  addSection('Dinas Luar', d.riwayat.dinasLuar, 'STATUS', r => `${r.JENIS_LAPORAN ? esc(r.JENIS_LAPORAN) + ': ' : ''}${esc(r.NAMA_RUAS)} (${esc(r.KECAMATAN)})`);
+  addSection('Dinas Luar', d.riwayat.dinasLuar, 'STATUS', r => `{esc(r.NAMA_RUAS)} (${esc(r.KECAMATAN)})`);
   addSection('Reimburse', d.riwayat.reimburse, 'STATUS', r => `Rp ${Number(r.NOMINAL).toLocaleString('id-ID')} - ${esc(r.KETERANGAN_DINAS_LUAR)}`);
-  addSection('Cuti', d.riwayat.cuti, 'STATUS_FINAL', r => `${esc(r.TGL_MULAI)} s/d ${esc(r.TGL_SELESAI)} (${esc(r.ATASAN_TUJUAN)})`);
+  addSection('Cuti', d.riwayat.cuti, 'STATUS_FINAL', r => `${esc(r.TGL_MULAI)} s/d {esc(r.ATASAN_TUJUAN)})`);
   addSection('Izin/Sakit', d.riwayat.izinSakit, 'STATUS_FINAL', r => `${esc(r.JENIS)}: ${esc(r.TGL_MULAI)}`);
   addSection('Resign', d.riwayat.resign, 'STATUS', r => `Efektif: ${esc(r.TGL_EFEKTIF)}`);
   el.innerHTML = html || 'Belum ada riwayat pengajuan.';
 }
+
 
 // ================= SUBMIT HANDLERS =================
 function ambilGPSAkurat(maksMs, targetM) {
@@ -1392,6 +1550,7 @@ function ambilGPSAkurat(maksMs, targetM) {
   });
 }
 
+
 async function submitDinasLuar() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
   const jenisLaporan = document.getElementById('dlJenis').value;
@@ -1410,12 +1569,14 @@ async function submitDinasLuar() {
   const pengeluaran = ambilPengeluaranDL();
   const files = dlFilesBuffer.slice(0, 10);
 
+
   if (!jenisLaporan || !dinasTerkait || !kendaraan) return showToast('Data pilihan belum termuat. Tunggu sebentar atau muat ulang.');
   if (namaRuas.length < 3) return showToast('Nama Ruas minimal 3 karakter.');
   for (const p of pengeluaran) {
     if (!p.jenis) return showToast('Jenis pengeluaran wajib diisi jika jumlah diisi.');
   }
   if (!files.length) return showToast('Minimal 1 foto/berkas bukti lapangan wajib diisi.');
+
 
   const btn = document.getElementById('btnKirimDL');
   btn.disabled = true;
@@ -1461,9 +1622,25 @@ async function submitDinasLuar() {
       document.getElementById('dlJmlOperasional').value = '';
       document.getElementById('dlPengeluaranList').innerHTML = '';
       tambahBarisPengeluaran();
+      hitungTotalPengeluaran();
       dlFilesBuffer = [];
       renderBerkasDL();
+      const resLast = state.lastResponse;
+      state.lastResponse = null;
       syncAll(true);
+      if (resLast && resLast.kurangBayar > 0) {
+        if (confirm('Pengeluaran melebihi uang operasional sebesar Rp ' + Number(resLast.kurangBayar).toLocaleString('id-ID') + '. Lanjut isi Form Reimburse sekarang?')) {
+          const btnRB = document.querySelector("button[onclick*=\"openTab('reimburse'\"]");
+          if (btnRB) openTab('reimburse', btnRB);
+          setTimeout(() => {
+            const sel = document.getElementById('rbDinasLuar');
+            if (sel && resLast.idPengajuan) {
+              sel.value = resLast.idPengajuan;
+              onPilihDinasLuarReimburse();
+            }
+          }, 700);
+        }
+      }
     }
   } catch (e) {
     showToast(e.message);
@@ -1473,11 +1650,103 @@ async function submitDinasLuar() {
   }
 }
 
+
+function tambahBarisPengeluaranRB(jenisVal, jumlahVal) {
+  const wrap = document.getElementById('rbPengeluaranList');
+  if (!wrap) return;
+  const div = document.createElement('div');
+  div.className = 'exp-row';
+  div.innerHTML = `
+    <input type="text" class="rb-exp-jenis" placeholder="Kategori (BBM, Makan, Snack)" value="${esc(jenisVal || '')}">
+    <input type="number" class="rb-exp-jml" min="0" placeholder="Rp" value="${jumlahVal ? esc(jumlahVal) : ''}" oninput="hitungTotalPengeluaranRB()">
+    <button type="button" class="err exp-del" onclick="hapusBarisPengeluaranRB(this)">×</button>
+  `;
+  wrap.appendChild(div);
+  hitungTotalPengeluaranRB();
+}
+
+
+function hapusBarisPengeluaranRB(btn) {
+  const wrap = document.getElementById('rbPengeluaranList');
+  btn.closest('.exp-row').remove();
+  if (!wrap.children.length) tambahBarisPengeluaranRB();
+  hitungTotalPengeluaranRB();
+}
+
+
+function ambilPengeluaranRB() {
+  return Array.from(document.querySelectorAll('#rbPengeluaranList .exp-row')).map(row => ({
+    jenis: row.querySelector('.rb-exp-jenis').value.trim(),
+    jumlah: Math.max(0, Math.round(Number(row.querySelector('.rb-exp-jml').value) || 0))
+  })).filter(x => x.jenis || x.jumlah > 0);
+}
+
+
+function hitungTotalPengeluaranRB() {
+  const items = ambilPengeluaranRB();
+  const total = items.reduce((s, x) => s + x.jumlah, 0);
+  const totEl = document.getElementById('rbTotalPengeluaran');
+  if (totEl) totEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+  const idDL = document.getElementById('rbDinasLuar').value;
+  const dlList = (state.dashboard && state.dashboard.riwayat && state.dashboard.riwayat.dinasLuar) || [];
+  const dl = dlList.find(x => String(x.ID_PENGAJUAN) === idDL);
+  const op = dl ? (Number(dl.JML_OPERASIONAL) || 0) : 0;
+  if (items.length > 0) {
+    document.getElementById('rbNominal').value = Math.max(0, total - op);
+  }
+}
+
+
+function onPilihDinasLuarReimburse() {
+  const sel = document.getElementById('rbDinasLuar');
+  const box = document.getElementById('rbRingkasanDL');
+  const wrap = document.getElementById('rbPengeluaranList');
+  if (!sel || !box || !wrap) return;
+  const idDL = sel.value;
+  const dlList = (state.dashboard && state.dashboard.riwayat && state.dashboard.riwayat.dinasLuar) || [];
+  const dl = dlList.find(x => String(x.ID_PENGAJUAN) === idDL);
+  wrap.innerHTML = '';
+
+  if (!dl) {
+    box.classList.add('hidden');
+    tambahBarisPengeluaranRB();
+    return;
+  }
+
+  const op = Number(dl.JML_OPERASIONAL) || 0;
+  const tot = Number(dl.TOTAL_PENGELUARAN) || 0;
+  box.innerHTML = `
+    <strong>Info Lapangan:</strong> ${esc(dl.NAMA_RUAS)} (${esc(dl.KECAMATAN)}) • ${esc(dl.KENDARAAN)}<br>
+    <strong>Pendamping:</strong> ${esc(dl.PENDAMPING_DINAS || '-')} | <strong>Personil:</strong> ${esc(dl.KARYAWAN_PENDAMPING || '-')}<br>
+    <strong>Uang Operasional:</strong> Rp ${op.toLocaleString('id-ID')} | <strong>Tercatat di DL:</strong> Rp ${tot.toLocaleString('id-ID')}
+  `;
+  box.classList.remove('hidden');
+
+  if (!document.getElementById('rbKet').value.trim() && dl.KETERANGAN) {
+    document.getElementById('rbKet').value = dl.KETERANGAN;
+  }
+
+  const rincian = String(dl.RINCIAN_PENGELUARAN || '').split('|').map(s => s.trim()).filter(Boolean);
+  if (rincian.length) {
+    rincian.forEach(item => {
+      const m = /^(.+?):\s*Rp\s*([\d.,]+)/i.exec(item);
+      if (m) tambahBarisPengeluaranRB(m[1].trim(), Number(m[2].replace(/\D/g, '')));
+      else tambahBarisPengeluaranRB(item, 0);
+    });
+  } else {
+    tambahBarisPengeluaranRB();
+  }
+  hitungTotalPengeluaranRB();
+}
+
+
 async function submitReimburse() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
   const idDinasLuar = document.getElementById('rbDinasLuar').value;
   const ket = document.getElementById('rbKet').value.trim();
   const nominal = Number(document.getElementById('rbNominal').value);
+  const metodeBayar = document.getElementById('rbMetode').value;
+  const pengeluaran = ambilPengeluaranRB();
   const files = Array.from(document.getElementById('rbFotos').files).slice(0, 10);
   if (!idDinasLuar) return showToast('Pilih riwayat Dinas Luar terlebih dahulu.');
   if (ket.length < 5) return showToast('Keterangan minimal 5 karakter.');
@@ -1490,11 +1759,21 @@ async function submitReimburse() {
     const fotos = [];
     for (const f of files) fotos.push(await compressImageFile(f, false));
     cekTotalUkuran(fotos);
-    const ok = await enqueueAndSend({ action: 'submitReimburse', idDinasLuar, keteranganDinasLuar: ket, nominal, fotos });
+    const ok = await enqueueAndSend({
+      action: 'submitReimburse',
+      idDinasLuar,
+      keteranganDinasLuar: ket,
+      nominal,
+      metodeBayar,
+      pengeluaran,
+      fotos
+    });
     if (ok) {
       document.getElementById('rbKet').value = '';
       document.getElementById('rbNominal').value = '';
       document.getElementById('rbFotos').value = '';
+      document.getElementById('rbPengeluaranList').innerHTML = '';
+      tambahBarisPengeluaranRB();
       syncAll(true);
     }
   } catch (e) {
@@ -1504,6 +1783,88 @@ async function submitReimburse() {
     btn.disabled = false;
   }
 }
+
+
+function renderKeuangan() {
+  const el = document.getElementById('keuanganList');
+  const sumEl = document.getElementById('keuSummary');
+  if (!el || !sumEl) return;
+  const list = (state.dashboard && state.dashboard.keuanganList) || [];
+  if (!list.length) {
+    sumEl.textContent = 'Belum ada transaksi keuangan tercatat.';
+    el.innerHTML = 'Belum ada data.';
+    return;
+  }
+
+  let siapCair = 0, sisaOp = 0, sudahCair = 0;
+  list.forEach(x => {
+    if (x.sumber === 'REIMBURSE' && x.STATUS_APPROVAL === 'DISETUJUI' && x.STATUS_PENCAIRAN !== 'SUDAH_DICAIRKAN') siapCair += x.NOMINAL;
+    if (x.STATUS_PENCAIRAN === 'SISA_OPERASIONAL' && x.NOMINAL > 0) sisaOp += x.NOMINAL;
+    if (x.STATUS_PENCAIRAN === 'SUDAH_DICAIRKAN') sudahCair += x.NOMINAL;
+  });
+  sumEl.innerHTML = `
+    <strong>Siap Dicairkan:</strong> Rp ${siapCair.toLocaleString('id-ID')} &nbsp;|&nbsp;
+    <strong>Sisa Operasional (Masuk):</strong> Rp ${sisaOp.toLocaleString('id-ID')} &nbsp;|&nbsp;
+    <strong>Sudah Dicairkan:</strong> Rp ${sudahCair.toLocaleString('id-ID')}
+  `;
+
+  const fStatus = document.getElementById('keuFilterStatus').value;
+  const q = document.getElementById('keuSearch').value.trim().toLowerCase();
+
+  const filtered = list.filter(x => {
+    if (q && !(x.NAMA.toLowerCase().includes(q) || x.ID_PENGAJUAN.toLowerCase().includes(q) || x.DIVISI.toLowerCase().includes(q))) return false;
+    if (fStatus === 'SIAP_CAIR') return x.sumber === 'REIMBURSE' && x.STATUS_APPROVAL === 'DISETUJUI' && x.STATUS_PENCAIRAN !== 'SUDAH_DICAIRKAN';
+    if (fStatus === 'MENUNGGU_APPROVAL') return x.sumber === 'REIMBURSE' && x.STATUS_APPROVAL.startsWith('MENUNGGU');
+    if (fStatus === 'SISA_OPERASIONAL') return x.STATUS_PENCAIRAN === 'SISA_OPERASIONAL';
+    if (fStatus === 'BELUM_REIMBURSE') return x.STATUS_PENCAIRAN === 'BELUM_AJUKAN_REIMBURSE';
+    if (fStatus === 'SUDAH_DICAIRKAN') return x.STATUS_PENCAIRAN === 'SUDAH_DICAIRKAN' || x.STATUS_PENCAIRAN === 'SELESAI_DIKEMBALIKAN';
+    return true;
+  });
+
+  el.innerHTML = filtered.length ? filtered.map(x => {
+    const done = x.STATUS_PENCAIRAN === 'SUDAH_DICAIRKAN' || x.STATUS_PENCAIRAN === 'SELESAI_DIKEMBALIKAN';
+    const cls = done ? 'ok' : (x.STATUS_APPROVAL === 'DITOLAK' ? 'err' : 'warn');
+    const bisaCair = x.sumber === 'REIMBURSE' && x.STATUS_APPROVAL === 'DISETUJUI' && !done;
+    const bisaTutupSisa = x.sumber === 'DINAS_LUAR' && x.STATUS_PENCAIRAN === 'SISA_OPERASIONAL';
+    return `
+      <div class="item">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <strong>${esc(x.NAMA)} (${esc(x.DIVISI)})</strong>
+          <span class="pill ${cls}">${esc(x.STATUS_PENCAIRAN)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin:4px 0;">
+          ID: ${esc(x.ID_PENGAJUAN)} • ${esc(x.WAKTU)} • Approval: <strong>${esc(x.STATUS_APPROVAL)}</strong>
+        </div>
+        <div style="font-size:12px;">
+          Lokasi: ${esc(x.LOKASI_RUAS || '-')} (${esc(x.KECAMATAN || '-')}) • Kendaraan: ${esc(x.KENDARAAN || '-')}<br>
+          Operasional: Rp ${x.UANG_OPERASIONAL.toLocaleString('id-ID')} | Total Biaya: Rp ${x.TOTAL_PENGELUARAN.toLocaleString('id-ID')} |
+          <strong>${x.NOMINAL < 0 ? 'Kurang Bayar' : (x.sumber === 'DINAS_LUAR' ? 'Sisa' : 'Klaim')}: Rp ${Math.abs(x.NOMINAL).toLocaleString('id-ID')}</strong> (${esc(x.METODE_BAYAR)})<br>
+          Rincian: ${esc(x.RINCIAN_PENGELUARAN || '-')}
+          ${x.DICAIRKAN_OLEH ? `<br>Diproses Keuangan: ${esc(x.DICAIRKAN_OLEH)} (${esc(x.WAKTU_CAIR)})` : ''}
+        </div>
+        ${bisaCair ? `<button class="ok sm" style="margin-top:6px;" onclick="prosesKeuangan('${esc(x.ID_PENGAJUAN)}','REIMBURSE','SUDAH_DICAIRKAN')">Tandai Sudah Dicairkan</button>` : ''}
+        ${bisaTutupSisa ? `<button class="sec sm" style="margin-top:6px;" onclick="prosesKeuangan('${esc(x.ID_PENGAJUAN)}','DINAS_LUAR','SELESAI_DIKEMBALIKAN')">Tandai Sisa Operasional Diterima</button>` : ''}
+      </div>
+    `;
+  }).join('') : 'Tidak ada transaksi yang cocok dengan filter.';
+}
+
+
+async function prosesKeuangan(idPengajuan, sumber, statusPencairan) {
+  const catatan = prompt('Catatan Keuangan (opsional):') || '';
+  const res = await apiCall({
+    action: 'updateStatusKeuangan',
+    userId: state.user.userId,
+    deviceId: state.deviceId,
+    idPengajuan,
+    sumber,
+    statusPencairan,
+    catatan
+  });
+  showToast(res.ok ? res.message : res.error);
+  if (res.ok) syncAll(true);
+}
+
 
 function syncBatasSelesai() {
   const mulaiEl = document.getElementById('ciMulai');
@@ -1515,6 +1876,7 @@ function syncBatasSelesai() {
     }
   }
 }
+
 
 function toggleLampiranIzin() {
   const jenis = document.getElementById('ciJenis').value;
@@ -1538,6 +1900,7 @@ function toggleLampiranIzin() {
   selesaiEl.min = minStr;
   syncBatasSelesai();
 }
+
 
 async function submitCutiIzin() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
@@ -1572,6 +1935,7 @@ async function submitCutiIzin() {
   }
 }
 
+
 async function submitResign() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
   const tglEfektif = document.getElementById('rsTanggal').value;
@@ -1593,6 +1957,7 @@ async function submitResign() {
   }
 }
 
+
 async function submitSaran() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
   const isiSaran = document.getElementById('srIsi').value.trim();
@@ -1608,6 +1973,7 @@ async function submitSaran() {
     btn.disabled = false;
   }
 }
+
 
 async function submitAduan() {
   if (state.busy) return showToast('Sedang mengirim, mohon tunggu...');
@@ -1640,6 +2006,7 @@ async function submitAduan() {
   }
 }
 
+
 // ================= APPROVAL MODAL & EVENT DELEGATION =================
 function bukaModalApproval(tipe, idPengajuan, keputusan) {
   state.pendingApproval = { tipe, idPengajuan, keputusan };
@@ -1651,10 +2018,12 @@ function bukaModalApproval(tipe, idPengajuan, keputusan) {
   document.getElementById('approvalModal').classList.remove('hidden');
 }
 
+
 function tutupModalApproval() {
   state.pendingApproval = null;
   document.getElementById('approvalModal').classList.add('hidden');
 }
+
 
 async function konfirmasiApproval() {
   const pending = state.pendingApproval;
@@ -1681,11 +2050,13 @@ async function konfirmasiApproval() {
   }
 }
 
+
 document.getElementById('approvalList').addEventListener('click', e => {
   const btn = e.target.closest('.btn-app-action');
   if (!btn) return;
   bukaModalApproval(btn.dataset.tipe, btn.dataset.id, btn.dataset.putusan);
 });
+
 
 document.getElementById('riwayatList').addEventListener('click', e => {
   const btn = e.target.closest('.btn-del-queue');
@@ -1693,14 +2064,17 @@ document.getElementById('riwayatList').addEventListener('click', e => {
   hapusAntrean(btn.dataset.id);
 });
 
+
 function openTab(name, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.add('hidden'));
   document.getElementById('pane_' + name).classList.remove('hidden');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   if (name === 'riwayat') renderRiwayat();
+  if (name === 'keuangan') renderKeuangan();
   if (name === 'dinas' && (!state.gps.ts || Date.now() - state.gps.ts > 60000)) bacaGPS(false);
 }
+
 
 // ================= INIT & SERVICE WORKER =================
 function applySwUpdate() {
@@ -1711,6 +2085,7 @@ function applySwUpdate() {
   }
 }
 
+
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.user) syncAll(false); });
 window.addEventListener('online', () => {
   document.getElementById('netBadge').textContent = 'Online';
@@ -1719,6 +2094,7 @@ window.addEventListener('online', () => {
 window.addEventListener('offline', () => {
   document.getElementById('netBadge').textContent = 'Offline';
 });
+
 
 (async function bootstrap() {
   tambahBarisPengeluaran();
